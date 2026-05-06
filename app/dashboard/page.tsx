@@ -15,7 +15,11 @@ export default function DashboardPage() {
 
   const [messages, setMessages] =
     useState<any[]>([])
+const unreadCount =
 
+  messages.filter(
+    (msg) => !msg.is_read
+  ).length
   const [loading, setLoading] =
     useState(true)
 
@@ -27,7 +31,8 @@ export default function DashboardPage() {
 
   const [avatar, setAvatar] =
     useState('👻')
-
+const [selectedMessage, setSelectedMessage] =
+  useState<any>(null)
   useEffect(() => {
 
     async function loadDashboard() {
@@ -136,14 +141,48 @@ export default function DashboardPage() {
 
           {/* username */}
 
-          <h1 className="
-            text-4xl
-            font-bold
-            gradient-text
-            mb-3
-          ">
-            @{profile?.username}
-          </h1>
+          <div className="
+  flex
+  items-center
+  justify-center
+  gap-3
+  mb-3
+">
+
+  <h1 className="
+    text-4xl
+    font-bold
+    gradient-text
+  ">
+
+    @{profile?.username}
+
+  </h1>
+
+  {
+    unreadCount > 0 && (
+
+      <div className="
+        inline-flex
+        items-center
+        justify-center
+        min-w-[34px]
+        h-[34px]
+        px-3
+        rounded-full
+        bg-pink-500
+        text-sm
+        font-bold
+        text-white
+      ">
+
+        {unreadCount}
+
+      </div>
+    )
+  }
+
+</div>
 
           {/* bio */}
 
@@ -300,7 +339,7 @@ export default function DashboardPage() {
 
           <div className="
             flex
-            flex-warp
+            flex-wrap
             justify-center
             gap-2
           ">
@@ -394,7 +433,11 @@ export default function DashboardPage() {
           : (
 
             <div className="
-              space-y-6
+              grid
+grid-cols-1
+md:grid-cols-2
+xl:grid-cols-3
+gap-6
             ">
 
               {
@@ -427,15 +470,78 @@ export default function DashboardPage() {
                         {item.vibe}
                       </div>
 
-                      <p className="
-                        text-xl
-                        leading-relaxed
-                        text-gray-100
-                        whitespace-pre-wrap
-                        mb-6
-                      ">
-                        {item.message}
-                      </p>
+                      
+                    <p className="
+  text-lg
+  leading-8
+  text-gray-100
+  whitespace-pre-wrap
+  mb-6
+">
+
+  {
+    item.message.length > 120
+
+    ? (
+        <>
+          {item.message.slice(0, 120)}
+          ...
+
+          <button
+
+            onClick={async () => {
+
+              setSelectedMessage(item)
+
+              if (!item.is_read) {
+
+                await supabase
+
+                  .from('messages')
+
+                  .update({
+                    is_read: true,
+                  })
+
+                  .eq(
+                    'id',
+                    item.id
+                  )
+
+                setMessages((prev) =>
+
+                  prev.map((msg) =>
+
+                    msg.id === item.id
+
+                    ? {
+                        ...msg,
+                        is_read: true,
+                      }
+
+                    : msg
+                  )
+                )
+              }
+            }}
+
+            className="
+              ml-2
+              text-pink-300
+              hover:text-pink-200
+            "
+          >
+
+            Read more
+
+          </button>
+        </>
+      )
+
+    : item.message
+  }
+
+</p>
 
                       <div className="
                         flex
@@ -500,7 +606,170 @@ export default function DashboardPage() {
         }
 
       </div>
+{
+  selectedMessage && (
 
+    <div className="
+      fixed
+      inset-0
+      z-[100]
+      flex
+      items-center
+      justify-center
+      bg-black/60
+      backdrop-blur-md
+      px-4
+    ">
+
+      <div className="
+  relative
+  w-full
+  max-w-2xl
+  max-h-[90vh]
+  overflow-y-auto
+  rounded-[36px]
+  border
+  border-[#d9c8a2]
+  bg-[#fffaf0]
+  text-[#3b2f1e]
+  p-8
+  shadow-2xl
+">
+
+  {/* top bar */}
+
+  <div className="
+    flex
+    items-center
+    justify-between
+    mb-8
+  ">
+
+    <button
+
+      onClick={() =>
+        setSelectedMessage(null)
+      }
+
+      className="
+        px-4
+        py-2
+        rounded-full
+        bg-black/5
+        text-sm
+        hover:bg-black/10
+        transition
+      "
+    >
+
+      ← Back
+
+    </button>
+
+    <div className="
+      text-sm
+      opacity-60
+    ">
+
+      someone wrote this 🌙
+
+    </div>
+
+  </div>
+
+  {/* vibe */}
+
+  <div className="
+    inline-block
+    mb-6
+    px-4
+    py-2
+    rounded-full
+    bg-black/5
+    text-sm
+  ">
+
+    {selectedMessage.vibe}
+
+  </div>
+
+  {/* notebook paper */}
+
+  <div
+
+  className="
+    relative
+    overflow-hidden
+    rounded-[28px]
+    border
+    border-[#d6c7a4]
+    bg-[#f8f1df]
+    shadow-[0_20px_60px_rgba(0,0,0,0.25)]
+  "
+
+>
+
+  {/* paper texture */}
+
+  <div className="
+    absolute
+    inset-0
+    opacity-[0.12]
+    bg-[radial-gradient(#000_0.6px,transparent_0.6px)]
+    bg-[size:16px_16px]
+    pointer-events-none
+  " />
+
+  {/* notebook lines */}
+
+  <div className="
+    absolute
+    inset-0
+    opacity-20
+    bg-[linear-gradient(to_bottom,transparent_39px,#bdbdbd_40px)]
+    bg-[length:100%_40px]
+    pointer-events-none
+  " />
+
+  {/* red margin */}
+
+  <div className="
+    absolute
+    left-10
+    top-0
+    bottom-0
+    border-l-2
+    border-red-400/50
+  " />
+
+  {/* content */}
+
+  <div className="
+    relative
+    z-10
+    px-16
+    py-12
+  ">
+
+    <p className="
+      text-[22px]
+      leading-[40px]
+      whitespace-pre-wrap
+      font-serif
+      tracking-wide
+      text-[#3d3123]
+    ">
+
+      {selectedMessage.message}
+
+    </p>
+
+  </div>
+
+</div>
+</div>   </div>
+  )
+}
     </main>
   )
 }

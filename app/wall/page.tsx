@@ -13,6 +13,8 @@ export default function WallPage() {
 
   const [messages, setMessages] =
     useState<any[]>([])
+    const [selectedMessage, setSelectedMessage] =
+  useState<any>(null)
 
   const [loading, setLoading] =
     useState(true)
@@ -297,7 +299,11 @@ setCurrentUser(
           : (
 
             <div className="
-              space-y-8
+              grid
+grid-cols-1
+md:grid-cols-2
+xl:grid-cols-3
+gap-6
             ">
 
               {
@@ -335,14 +341,41 @@ setCurrentUser(
                       </div>
 
                       <p className="
-                        text-xl
+                        text-lg
                         md:text-1xl
                         break-words
-                        leading-relaxed
+                        leading-8
                         text-gray-100
                         whitespace-pre-wrap
                       ">
-                        {item.message}
+                        {
+  item.message.length > 120
+
+  ? (
+      <>
+        {item.message.slice(0, 120)}
+        ...
+
+        <button
+
+          onClick={() =>
+            setSelectedMessage(item)
+          }
+
+          className="
+            ml-2
+            text-pink-300
+          "
+        >
+
+          Read more
+
+        </button>
+      </>
+    )
+
+  : item.message
+}
                       </p>
 
                       <div className="
@@ -576,7 +609,107 @@ setCurrentUser(
         }
 
       </div>
+{
+  selectedMessage && (
 
+    <div className="
+      fixed
+      inset-0
+      z-[100]
+      flex
+      items-center
+      justify-center
+      bg-black/70
+      backdrop-blur-md
+      px-4
+    ">
+
+      <div className="
+  relative
+  w-full
+  max-w-2xl
+  max-h-[90vh]
+  overflow-y-auto
+  rounded-[36px]
+  border
+  border-[#d8c7a0]
+  bg-[#fffaf0]
+  text-[#3b2f1e]
+  p-8
+  shadow-2xl
+">
+
+  {/* close */}
+
+  <button
+
+    onClick={() =>
+      setSelectedMessage(null)
+    }
+
+    className="
+      sticky
+      top-0
+      ml-auto
+      mb-6
+      flex
+      items-center
+      justify-center
+      w-10
+      h-10
+      rounded-full
+      bg-black/5
+      text-lg
+      hover:bg-black/10
+      transition
+    "
+  >
+
+    ✕
+
+  </button>
+
+  {/* vibe */}
+
+  <div className="
+    inline-block
+    mb-6
+    px-4
+    py-2
+    rounded-full
+    bg-black/5
+    text-sm
+  ">
+
+    {selectedMessage.vibe}
+
+  </div>
+
+  {/* notebook line */}
+
+  <div className="
+    border-l-4
+    border-red-300
+    pl-6
+  ">
+
+    <p className="
+      text-[22px]
+      leading-[2.3]
+      whitespace-pre-wrap
+      font-serif
+      tracking-wide
+    ">
+
+      {selectedMessage.message}
+
+    </p>
+
+  </div>
+
+</div>   </div>
+  )
+}
     </main>
   )
 }

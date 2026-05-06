@@ -27,7 +27,8 @@ export default function UserInboxPage() {
 
   const [success, setSuccess] =
     useState(false)
-
+const [selectedMessage, setSelectedMessage] =
+  useState<any>(null)
   const [selectedVibe, setSelectedVibe] =
     useState('🌙 না বলা কথা')
 
@@ -119,7 +120,110 @@ export default function UserInboxPage() {
       ">
 
         Loading...
+{
+  selectedMessage && (
 
+    <div className="
+      fixed
+      inset-0
+      z-[100]
+      flex
+      items-center
+      justify-center
+      bg-black/70
+      backdrop-blur-md
+      px-4
+    ">
+
+      <div className="
+        relative
+        w-full
+        max-w-2xl
+        max-h-[90vh]
+        overflow-y-auto
+        rounded-[36px]
+        border
+        border-[#d9c8a2]
+        bg-[#fffaf0]
+        text-[#3b2f1e]
+        p-8
+        shadow-2xl
+      ">
+
+        {/* top */}
+
+        <div className="
+          flex
+          items-center
+          justify-between
+          mb-8
+        ">
+
+          <button
+
+            onClick={() =>
+              setSelectedMessage(null)
+            }
+
+            className="
+              px-4
+              py-2
+              rounded-full
+              bg-black/5
+              text-sm
+            "
+          >
+
+            ← Back
+
+          </button>
+
+          <div className="
+            text-sm
+            opacity-60
+          ">
+
+            someone wrote this 🌙
+
+          </div>
+
+        </div>
+
+        {/* vibe */}
+
+        <div className="
+          inline-block
+          mb-6
+          px-4
+          py-2
+          rounded-full
+          bg-black/5
+          text-sm
+        ">
+
+          {selectedMessage.vibe}
+
+        </div>
+
+        {/* full text */}
+
+        <p className="
+          text-[22px]
+          leading-[2.1]
+          whitespace-pre-wrap
+          font-serif
+          tracking-wide
+        ">
+
+          {selectedMessage.message}
+
+        </p>
+
+      </div>
+
+    </div>
+  )
+}
       </main>
     )
   }
@@ -263,7 +367,17 @@ export default function UserInboxPage() {
           {/* textarea */}
 
           <textarea
+onInput={(e) => {
 
+  const target =
+    e.target as HTMLTextAreaElement
+
+  target.style.height =
+    'auto'
+
+  target.style.height =
+    `${target.scrollHeight}px`
+}}
             value={message}
 
             onChange={(e) =>
@@ -278,7 +392,9 @@ export default function UserInboxPage() {
 
             className="
               w-full
-              min-h-[180px]
+              min-h-[140px]
+                max-h-[420px]
+                overflow-y-auto
               rounded-[28px]
               border
               border-white/10
