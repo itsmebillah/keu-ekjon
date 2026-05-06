@@ -7,7 +7,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import AuroraBackground from '@/components/animations/AuroraBackground'
 import FloatingStars from '@/components/animations/FloatingStars'
 import Header from '@/components/layout/Header'
-import VibeSelector from '@/components/ui/VibeSelector'
 
 export default function ComposePage() {
 
@@ -414,7 +413,7 @@ export default function ComposePage() {
 
         className="
           w-full
-          max-w-2xl
+          max-w-10xl
           mx-auto
           glass
           rounded-3xl
@@ -507,15 +506,63 @@ export default function ComposePage() {
               এটা কেমন ধরনের কথা?
             </label>
 
-            <VibeSelector
+            <div className="
+  flex
+  flex-wrap
+  gap-3
+  mb-6
+">
 
-              selected={selectedVibe}
+  {
+    [
+      '🌙 না বলা কথা',
+      '💔 মনের কথা',
+      '✨ Late night thought',
+      '🫣 confession',
+      '🥀 হারিয়ে যাওয়া মানুষ',
+    ].map((vibe) => (
 
-              onSelect={
-                setSelectedVibe
-              }
+      <button
 
-            />
+        key={vibe}
+
+        onClick={() =>
+          setSelectedVibe(vibe)
+        }
+
+        className={`
+          px-4
+          py-2
+          rounded-2xl
+          border
+          text-sm
+          transition
+
+          ${
+            selectedVibe === vibe
+
+            ? `
+              border-pink-500
+              bg-pink-500/10
+              text-pink-300
+            `
+
+            : `
+              border-white/10
+              bg-white/[0.03]
+              text-gray-300
+            `
+          }
+        `}
+      >
+
+        {vibe}
+
+      </button>
+    ))
+  }
+
+</div>
 
           </div>
 
@@ -619,7 +666,7 @@ export default function ComposePage() {
 
             {loading
               ? 'পাঠানো হচ্ছে...'
-              : '🌙 পাঠিয়ে দিন'}
+              : 'পাঠিয়ে দিন'}
 
           </motion.button>
 

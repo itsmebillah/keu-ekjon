@@ -46,8 +46,6 @@ export default function DashboardPage() {
         return
       }
 
-      // profile
-
       const { data: profileData } =
         await supabase
           .from('users')
@@ -68,8 +66,6 @@ export default function DashboardPage() {
         )
       }
 
-      // messages
-
       const { data } =
         await supabase
           .from('messages')
@@ -87,26 +83,6 @@ export default function DashboardPage() {
 
       setMessages(data || [])
 
-      // mark as read
-
-      await supabase
-
-        .from('messages')
-
-        .update({
-          is_read: true,
-        })
-
-        .eq(
-          'receiver_id',
-          user.id
-        )
-
-        .eq(
-          'is_read',
-          false
-        )
-
       setLoading(false)
     }
 
@@ -120,8 +96,7 @@ export default function DashboardPage() {
       relative
       min-h-screen
       overflow-hidden
-      px-4
-      md:px-6
+      px-4 md:px-8 lg:px-12
       pt-28
       pb-24
     ">
@@ -131,238 +106,199 @@ export default function DashboardPage() {
       <Header />
 
       <div className="
-        max-w-5xl
-        mx-auto
         relative
         z-10
+        max-w-7xl
+        mx-auto
       ">
 
-        {/* top profile section */}
+        {/* profile card */}
 
         <div className="
           glass
           rounded-[36px]
+          w-full
           border
           border-white/10
-          p-6
-          md:p-8
+          p-8
+          text-center
           mb-10
         ">
 
+          {/* avatar */}
+
           <div className="
-            flex
-            flex-col
-            md:flex-row
-            items-start
-            md:items-center
-            justify-between
-            gap-8
+            text-7xl
+            mb-5
+          ">
+            {avatar}
+          </div>
+
+          {/* username */}
+
+          <h1 className="
+            text-4xl
+            font-bold
+            gradient-text
+            mb-3
+          ">
+            @{profile?.username}
+          </h1>
+
+          {/* bio */}
+
+          <input
+
+            type="text"
+
+            value={bio}
+
+            onChange={(e) =>
+              setBio(
+                e.target.value
+              )
+            }
+
+            placeholder="
+              Add a public bio...
+            "
+
+            className="
+              w-109
+              rounded-2xl
+              border
+              border-white/10
+              bg-white/[0.03]
+              px-5
+              py-4
+              text-center
+              text-white
+              placeholder:text-gray-500
+              outline-none
+              mt-6
+              mb-6
+            "
+          />
+
+          {/* profile link */}
+
+          <div className="
+            px-5
+            py-4
+            rounded-2xl
+            bg-white/[0.04]
+            border
+            border-white/10
+            text-purple-200
+            text-sm
+            break-all
+            mb-5
           ">
 
-            {/* left */}
+            {window.location.origin}/u/{profile?.username}
 
-            <div className="
-              flex
-              items-start
-              gap-5
-            ">
+          </div>
 
-              {/* avatar */}
+          {/* buttons */}
 
-              <div className="
-                text-6xl
-                shrink-0
-              ">
-                {avatar}
-              </div>
+          <div className="
+            flex
+            flex-wrap
+            justify-center
+            gap-3
+            mb-6
+          ">
 
-              {/* user info */}
+            <button
 
-              <div>
+              onClick={() => {
 
-                <h1 className="
-                  text-3xl
-                  md:text-4xl
-                  font-bold
-                  gradient-text
-                  mb-2
-                ">
-                  @{profile?.username}
-                </h1>
+                navigator.clipboard.writeText(
+                  `${window.location.origin}/u/${profile?.username}`
+                )
 
-                <p className="
-                  text-gray-400
-                  text-sm
-                  mb-4
-                ">
-                  Your anonymous inbox
-                </p>
+                alert(
+                  'Link copied 😄'
+                )
+              }}
 
-                {/* bio input */}
+              className="
+                px-6
+                py-3
+                rounded-2xl
+                bg-gradient-to-r
+                from-purple-500
+                to-pink-500
+                text-sm
+                font-medium
+              "
+            >
 
-                <input
+              Copy Link
 
-                  type="text"
+            </button>
 
-                  value={bio}
+            <button
 
-                  onChange={(e) =>
-                    setBio(
-                      e.target.value
-                    )
-                  }
+              onClick={async () => {
 
-                  placeholder="
-                    Add a public bio...
-                  "
+                const {
+                  data: authData,
+                } = await supabase
+                  .auth
+                  .getUser()
 
-                  className="
-                    w-full
-                    md:w-[320px]
-                    rounded-2xl
-                    border
-                    border-white/10
-                    bg-white/[0.03]
-                    px-4
-                    py-3
-                    text-sm
-                    text-white
-                    placeholder:text-gray-500
-                    outline-none
-                  "
-                />
+                if (!authData.user)
+                  return
 
-              </div>
+                await supabase
 
-            </div>
+                  .from('users')
 
-            {/* right */}
+                  .update({
+                    bio,
+                    avatar,
+                  })
 
-<div className="
-  w-full
-  md:w-[340px]
-  mt-6
-">
+                  .eq(
+                    'id',
+                    authData.user.id
+                  )
 
-  {/* profile link */}
+                alert(
+                  'Profile updated 😄'
+                )
+                setProfile({
+  ...profile,
+  bio,
+  avatar,
+})
+              }}
 
-  <div className="
-    px-4
-    py-4
-    rounded-2xl
-    bg-white/[0.04]
-    border
-    border-white/10
-    text-purple-200
-    text-sm
-    break-all
-    mb-4
-  ">
+              className="
+                px-6
+                py-3
+                rounded-2xl
+                border
+                border-white/10
+                bg-white/[0.03]
+                text-sm
+              "
+            >
 
-    {window.location.origin}/u/{profile?.username}
+              Save
 
-  </div>
+            </button>
 
-  {/* buttons */}
-
-  <div className="
-    flex
-    flex-wrap
-    gap-3
-  ">
-
-    <button
-
-      onClick={() => {
-
-        navigator.clipboard.writeText(
-          `${window.location.origin}/u/${profile?.username}`
-        )
-
-        alert(
-          'Link copied 😄'
-        )
-      }}
-
-      className="
-        flex-1
-        px-5
-        py-3
-        rounded-2xl
-        bg-gradient-to-r
-        from-purple-500
-        to-pink-500
-        text-sm
-        font-medium
-      "
-    >
-
-      Copy Link
-
-    </button>
-
-    <button
-
-      onClick={async () => {
-
-        const {
-          data: authData,
-        } = await supabase
-          .auth
-          .getUser()
-
-        if (!authData.user)
-          return
-
-        await supabase
-
-          .from('users')
-
-          .update({
-            bio,
-            avatar,
-          })
-
-          .eq(
-            'id',
-            authData.user.id
-          )
-
-        alert(
-          'Profile updated 😄'
-        )
-      }}
-
-      className="
-        flex-1
-        px-5
-        py-3
-        rounded-2xl
-        border
-        border-white/10
-        bg-white/[0.03]
-        text-sm
-      "
-    >
-
-      Save
-
-    </button>
-
-  </div>
-
-</div>
-
-              
           </div>
 
           {/* avatar picker */}
 
           <div className="
-            mt-8
             flex
-            flex-wrap
-            gap-3
+            flex-warp
+            justify-center
+            gap-2
           ">
 
             {
@@ -443,6 +379,7 @@ export default function DashboardPage() {
               glass
               rounded-[32px]
               p-10
+              w-full
               text-center
               text-gray-400
             ">
@@ -453,7 +390,7 @@ export default function DashboardPage() {
           : (
 
             <div className="
-              space-y-8
+              space-y-6
             ">
 
               {
@@ -468,43 +405,15 @@ export default function DashboardPage() {
                         glass
                         rounded-[32px]
                         p-6
-                        md:p-8
                         border
                         border-white/10
-                        backdrop-blur-xl
-                        transition-all
-                        hover:border-pink-500/20
                       "
                     >
-
-                      {
-                        !item.is_read && (
-
-                          <div className="
-                            mb-4
-                            inline-flex
-                            items-center
-                            gap-2
-                            rounded-full
-                            bg-pink-500/15
-                            border
-                            border-pink-500/20
-                            px-3
-                            py-1
-                            text-xs
-                            text-pink-300
-                          ">
-
-                            ● New Message
-
-                          </div>
-                        )
-                      }
 
                       <div className="
                         inline-block
                         mb-4
-                        px-4
+                        px-4 md:px-8 lg:px-12
                         py-2
                         rounded-full
                         bg-purple-500/20
@@ -516,16 +425,15 @@ export default function DashboardPage() {
 
                       <p className="
                         text-xl
-                        md:text-2xl
                         leading-relaxed
                         text-gray-100
                         whitespace-pre-wrap
+                        mb-6
                       ">
                         {item.message}
                       </p>
 
                       <div className="
-                        mt-6
                         flex
                         items-center
                         justify-between
@@ -543,20 +451,22 @@ export default function DashboardPage() {
 
                           onClick={async () => {
 
-                            const { error } =
-                              await supabase
-                                .from('messages')
-                                .update({
-                                  is_public: true,
-                                })
-                                .eq('id', item.id)
+                            await supabase
 
-                            if (!error) {
+                              .from('messages')
 
-                              alert(
-                                'Shared to wall 😄'
+                              .update({
+                                is_public: true,
+                              })
+
+                              .eq(
+                                'id',
+                                item.id
                               )
-                            }
+
+                            alert(
+                              'Shared to wall 😄'
+                            )
                           }}
 
                           className="

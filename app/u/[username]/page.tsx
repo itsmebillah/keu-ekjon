@@ -1,10 +1,7 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-
+import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
-
-import toast from 'react-hot-toast'
 
 import AuroraBackground from '@/components/animations/AuroraBackground'
 import FloatingStars from '@/components/animations/FloatingStars'
@@ -12,328 +9,345 @@ import Header from '@/components/layout/Header'
 
 import { supabase } from '@/lib/supabase/client'
 
-export default function ProfilePage() {
+export default function UserInboxPage() {
 
-  const params = useParams()
+  const params = useParams()
 
-  const username =
-    params.username as string
+  const username =
+    params.username as string
 
-  const [user, setUser] =
-    useState<any>(null)
+  const [profile, setProfile] =
+    useState<any>(null)
 
-  const [message, setMessage] =
-    useState('')
+  const [message, setMessage] =
+    useState('')
 
-  const [vibe, setVibe] =
-    useState('মনের কথা')
+  const [sending, setSending] =
+    useState(false)
 
-  const [loading, setLoading] =
-    useState(false)
+  const [success, setSuccess] =
+    useState(false)
 
-  // load user
+  const [selectedVibe, setSelectedVibe] =
+    useState('🌙 না বলা কথা')
 
-  useEffect(() => {
+  useEffect(() => {
 
-    async function loadUser() {
+    async function loadUser() {
 
-      const { data } =
-        await supabase
-          .from('users')
-          .select('*')
-          .eq('username', username)
-          .single()
+      const { data } =
+        await supabase
 
-      setUser(data)
-    }
+          .from('users')
 
-    loadUser()
+          .select('*')
 
-  }, [username])
+          .eq(
+            'username',
+            username
+          )
 
-  // send message
+          .single()
 
-  async function handleSend(
-    e: React.FormEvent
-  ) {
+      setProfile(data)
+    }
 
-    e.preventDefault()
+    if (username) {
 
-    if (!message) {
+      loadUser()
+    }
 
-      toast.error(
-        'একটা কথা লিখুন 😄'
-      )
+  }, [username])
 
-      return
-    }
+  async function sendMessage() {
 
-    if (!user) return
+    if (!message.trim())
+      return
 
-    try {
+    if (!profile)
+      return
 
-      setLoading(true)
+    setSending(true)
 
-      const { error } =
-        await supabase
-          .from('messages')
-          .insert([
-  {
-    receiver_id:
-      user.id,
+    const { error } =
+      await supabase
 
-    receiver_username:
-      user.username,
+        .from('messages')
 
-    message,
+        .insert({
 
-    vibe,
-  },
-])
+          receiver_id:
+            profile.id,
 
-      if (error) {
+          receiver_username:
+            profile.username,
 
-        toast.error(
-          error.message
-        )
+          message,
 
-        return
-      }
+          vibe:
+            selectedVibe,
 
-      toast.success(
-        'বার্তা পৌঁছে গেছে 😭'
-      )
+          is_public: false,
+        })
 
-      setMessage('')
+    setSending(false)
 
-    } catch {
+    if (!error) {
 
-      toast.error(
-        'Something went wrong'
-      )
+      setSuccess(true)
 
-    } finally {
-
-      setLoading(false)
-    }
-  }
-
-  if (!user) {
-
-    return (
-
-      <main className="
-        min-h-screen
-        flex
-        items-center
-        justify-center
-      ">
-
-        <div className="text-gray-400">
-          Loading...
-        </div>
-
-      </main>
-    )
-  }
-
-  return (
-
-    <main className="
-  relative
-  min-h-screen
-  overflow-hidden
-  px-4
-  md:px-6
-  pt-28
-  pb-20
-">
-
-      <AuroraBackground />
-      <FloatingStars />
-      <Header />
-
-      <div className="
-  w-full
-  max-w-4xl
-  mx-auto
-  glass
-  rounded-[36px]
-  border
-  border-white/10
-  backdrop-blur-xl
-  p-6
-  md:p-10
-  relative
-  z-10
-">
-
-        {/* profile */}
-
-        <div className="
-  text-center
-  mb-14
-">
-
-          <div className="
-            w-28
-            h-28
-            rounded-full
-            bg-gradient-to-r
-            from-purple-500
-            to-pink-500
-            mx-auto
-            mb-5
-          " />
-
-          <h1 className="
-            text-4xl
-            font-bold
-            gradient-text
-            mb-3
-          ">
-            @{user.username}
-          </h1>
-
-          <p className="
-            text-gray-400
-          ">
-            কেউ একজন হয়ে কিছু বলুন 🌙
-          </p>
-
-        </div>
-
-        {/* vibe buttons */}
-
-        <div className="
-          grid
-          grid-cols-1
-md:grid-cols-2
-          gap-4
-          mb-6
-        ">
-
-          {[
-            'মনের কথা',
-            'ক্ষমা',
-            'না বলা কথা',
-            'হারিয়ে যাওয়া মানুষ',
-          ].map((item) => (
-
-            <button
-
-              key={item}
-
-              onClick={() =>
-                setVibe(item)
-              }
-
-              className={`
-                p-4
-                rounded-2xl
-                border
-                transition
-
-                ${
-                  vibe === item
-
-                    ? `
-                      border-purple-500
-                      bg-purple-500/20
-                    `
-
-                    : `
-                      border-white/10
-                      bg-white/5
-                    `
-                }
-              `}
-            >
-              {item}
-            </button>
-          ))}
-
-        </div>
-
-        {/* form */}
-
-        <form
-  onSubmit={handleSend}
-  className="
-    w-full
-    max-w-3xl
-    mx-auto
-  "
->
-
-          <textarea
-
-            rows={7}
-
-            value={message}
-
-            onChange={(e) =>
-              setMessage(
-                e.target.value
-              )
-            }
-
-            placeholder="মনের কথা লিখুন..."
-
-            className="
-  w-full
-  min-h-[260px]
-  rounded-[28px]
-  border
-  border-white/10
-  bg-white/[0.03]
-  backdrop-blur-xl
-  px-6
-  py-5
-  text-lg
-  leading-relaxed
-  text-white
-  placeholder:text-gray-500
-  outline-none
-  transition-all
-  focus:border-pink-500/40
-  focus:bg-white/[0.05]
-  focus:shadow-[0_0_30px_rgba(236,72,153,0.08)]
-  resize-none
-"
-          />
-
-          <button
-
-            disabled={loading}
-
-            className="
-              w-full
-              py-4
-              rounded-2xl
-              bg-gradient-to-r
-              from-purple-500
-              to-pink-500
-              font-semibold
-            "
-          >
-
-            {
-              loading
-
-              ? 'পাঠানো হচ্ছে...'
-
-              : '🌙 পাঠিয়ে দিন'
-            }
-
-          </button>
-
-        </form>
-
-      </div>
-
-    </main>
-  )
+      setMessage('')
+
+      setTimeout(() => {
+
+        setSuccess(false)
+
+      }, 3000)
+    }
+  }
+
+  if (!profile) {
+
+    return (
+
+      <main className="
+        min-h-screen
+        flex
+        items-center
+        justify-center
+        text-gray-400
+      ">
+
+        Loading...
+
+      </main>
+    )
+  }
+
+  return (
+
+    <main className="
+      relative
+      min-h-screen
+      overflow-hidden
+      px-4
+      pt-28
+      pb-24
+    ">
+
+      <AuroraBackground />
+      <FloatingStars />
+      <Header />
+
+      <div className="
+        relative
+        z-10
+        max-w-8xl
+        mx-auto
+      ">
+
+        {/* profile card */}
+
+        <div className="
+          glass
+          rounded-[36px]
+          border
+          border-white/10
+          p-8
+          text-center
+        ">
+
+          {/* avatar */}
+
+          <div className="
+            text-7xl
+            mb-5
+          ">
+
+            {profile.avatar || '👻'}
+
+          </div>
+
+          {/* username */}
+
+          <h1 className="
+            text-4xl
+            font-bold
+            gradient-text
+            mb-3
+          ">
+
+            @{profile.username}
+
+          </h1>
+
+          {/* bio */}
+
+          {
+            profile.bio && (
+
+              <p className="
+                text-gray-400
+                text-lg
+                leading-relaxed
+                mb-8
+              ">
+
+                {profile.bio}
+
+              </p>
+            )
+          }
+
+          {/* vibe selector */}
+
+          <div className="
+            flex
+            flex-wrap
+            justify-center
+            gap-3
+            mb-8
+          ">
+
+            {
+              [
+                '🌙 না বলা কথা',
+                '💔 মনের কথা',
+                '✨ Late night thought',
+                '🫣 গোপন confession',
+                '🥀 হারিয়ে যাওয়া মানুষ',
+              ].map((vibe) => (
+
+                <button
+
+                  key={vibe}
+
+                  onClick={() =>
+                    setSelectedVibe(vibe)
+                  }
+
+                  className={`
+                    px-4
+                    py-3
+                    rounded-2xl
+                    text-sm
+                    border
+                    transition
+
+                    ${
+                      selectedVibe === vibe
+
+                      ? `
+                        border-pink-500
+                        bg-pink-500/10
+                        text-pink-300
+                      `
+
+                      : `
+                        border-white/10
+                        bg-white/[0.03]
+                        text-gray-300
+                      `
+                    }
+                  `}
+                >
+
+                  {vibe}
+
+                </button>
+              ))
+            }
+
+          </div>
+
+          {/* textarea */}
+
+          <textarea
+
+            value={message}
+
+            onChange={(e) =>
+              setMessage(
+                e.target.value
+              )
+            }
+
+            placeholder="
+              Write something anonymously...
+            "
+
+            className="
+              w-full
+              min-h-[180px]
+              rounded-[28px]
+              border
+              border-white/10
+              bg-white/[0.03]
+              px-5
+              py-5
+              text-white
+              placeholder:text-gray-500
+              outline-none
+              resize-none
+              mb-6
+            "
+          />
+
+          {/* send button */}
+
+          <button
+
+            onClick={sendMessage}
+
+            disabled={sending}
+
+            className="
+              w-full
+              py-4
+              rounded-2xl
+              bg-gradient-to-r
+              from-purple-500
+              to-pink-500
+              text-white
+              font-medium
+              text-lg
+              transition
+              hover:scale-[1.01]
+              disabled:opacity-50
+            "
+          >
+
+            {
+              sending
+
+              ? 'Sending...'
+
+              : 'Send Anonymously'
+            }
+
+          </button>
+
+          {/* success */}
+
+          {
+            success && (
+
+              <div className="
+                mt-5
+                text-sm
+                text-pink-300
+              ">
+
+                Message sent 😄
+
+              </div>
+            )
+          }
+
+        </div>
+
+      </div>
+
+    </main>
+  )
 }
-
-

@@ -1,13 +1,16 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 
 import { supabase } from '@/lib/supabase/client'
 
 export default function Header() {
-const pathname =
-  usePathname()
+
+  const pathname =
+    usePathname()
+
   const [user, setUser] =
     useState<any>(null)
 
@@ -41,7 +44,7 @@ const pathname =
       left-0
       right-0
       z-50
-      px-6
+      px-4
       py-5
     ">
 
@@ -50,110 +53,97 @@ const pathname =
         mx-auto
         flex
         items-center
-        justify-between
       ">
 
         {/* logo */}
 
         {
-  pathname !== '/dashboard' && (
+          pathname !== '/dashboard' && (
 
-    <a
+            <Link
 
-      href="/"
+              href="/"
 
-      className="
-        text-xl
-        sm:text-2xl
-        font-bold
-        gradient-text
-        tracking-wide
-      "
-    >
-      কেউ একজন
-    </a>
+              className="
+                text-2xl
+                font-bold
+                gradient-text
+                tracking-wide
+              "
+            >
 
-  )
-}
+              কেউ একজন
+
+            </Link>
+          )
+        }
 
         {/* nav */}
 
         <div className="
+          ml-auto
           flex
           items-center
-          gap-3
+          gap-2
+          flex-wrap
         ">
 
-          <a
+          <Link
 
             href="/wall"
 
             className="
-              px-5
+              px-4
               py-2
               rounded-full
               bg-white/5
               border
               border-white/10
               text-sm
+              backdrop-blur-xl
             "
           >
+
             Wall
-          </a>
+
+          </Link>
+
+          {
+            user && (
+
+              <Link
+
+                href="/dashboard"
+
+                className="
+                  px-4
+                  py-2
+                  rounded-full
+                  bg-white/5
+                  border
+                  border-white/10
+                  text-sm
+                  backdrop-blur-xl
+                "
+              >
+
+                Dashboard
+
+              </Link>
+            )
+          }
 
           {
             user
 
             ? (
 
-              <>
+              <button
 
-                <a
-
-                  href="/dashboard"
-
-                  className="
-                    px-5
-                    py-2
-                    rounded-full
-                    bg-white/5
-                    border
-                    border-white/10
-                    text-sm
-                  "
-                >
-                  Dashboard
-                </a>
-
-                <button
-
-                  onClick={handleLogout}
-
-                  className="
-                    px-5
-                    py-2
-                    rounded-full
-                    bg-gradient-to-r
-                    from-purple-500
-                    to-pink-500
-                    text-sm
-                  "
-                >
-                  Logout
-                </button>
-
-              </>
-
-            )
-
-            : (
-
-              <a
-
-                href="/login"
+                onClick={handleLogout}
 
                 className="
-                  px-5
+                  px-4
                   py-2
                   rounded-full
                   bg-gradient-to-r
@@ -162,9 +152,32 @@ const pathname =
                   text-sm
                 "
               >
-                Login
-              </a>
 
+                Logout
+
+              </button>
+            )
+
+            : (
+
+              <Link
+
+                href="/login"
+
+                className="
+                  px-4
+                  py-2
+                  rounded-full
+                  bg-gradient-to-r
+                  from-purple-500
+                  to-pink-500
+                  text-sm
+                "
+              >
+
+                Login
+
+              </Link>
             )
           }
 

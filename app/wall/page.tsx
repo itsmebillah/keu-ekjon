@@ -140,7 +140,7 @@ setCurrentUser(
 
       <div className="
         w-full
-        max-w-4xl
+        max-w-8xl
         mx-auto
         relative
         z-10
@@ -336,7 +336,7 @@ setCurrentUser(
 
                       <p className="
                         text-xl
-                        md:text-2xl
+                        md:text-1xl
                         break-words
                         leading-relaxed
                         text-gray-100
@@ -376,7 +376,7 @@ setCurrentUser(
   <div className="
     flex
     items-center
-    gap-3
+    gap-2
   ">
 
     <button
