@@ -189,7 +189,28 @@ export default function LoginPage() {
           </button>
 
         </form>
+<div className="
+  mt-5
+  text-center
+">
 
+  <a
+
+    href="/forgot-password"
+
+    className="
+      text-sm
+      text-purple-300
+      hover:text-pink-300
+      transition
+    "
+  >
+
+    Forgot Password?
+
+  </a>
+
+</div>
         <div className="
           mt-6
           text-center

@@ -79,6 +79,7 @@ export default function SignupPage() {
             {
               id: data.user?.id,
               username,
+              email,
               uid,
             },
           ])
