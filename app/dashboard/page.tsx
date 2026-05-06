@@ -195,7 +195,9 @@ export default function DashboardPage() {
             mb-5
           ">
 
-            {window.location.origin}/u/{profile?.username}
+            {typeof window !== 'undefined'
+  ? window.location.origin
+  : ''}/u/{profile?.username}
 
           </div>
 
@@ -214,7 +216,9 @@ export default function DashboardPage() {
               onClick={() => {
 
                 navigator.clipboard.writeText(
-                  `${window.location.origin}/u/${profile?.username}`
+                  `${typeof window !== 'undefined'
+  ? window.location.origin
+  : ''}/u/${profile?.username}`
                 )
 
                 alert(
