@@ -1,11 +1,13 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 
 import { supabase } from '@/lib/supabase/client'
 
 export default function Header() {
-
+const pathname =
+  usePathname()
   const [user, setUser] =
     useState<any>(null)
 
@@ -53,20 +55,26 @@ export default function Header() {
 
         {/* logo */}
 
-        <a
+        {
+  pathname !== '/dashboard' && (
 
-  href="/"
+    <a
 
-  className="
-    text-xl
-    sm:text-2xl
-    font-bold
-    gradient-text
-    tracking-wide
-  "
->
-  কেউ একজন
-</a>
+      href="/"
+
+      className="
+        text-xl
+        sm:text-2xl
+        font-bold
+        gradient-text
+        tracking-wide
+      "
+    >
+      কেউ একজন
+    </a>
+
+  )
+}
 
         {/* nav */}
 

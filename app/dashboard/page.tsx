@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-
 import { useRouter } from 'next/navigation'
 
 import AuroraBackground from '@/components/animations/AuroraBackground'
@@ -19,12 +18,19 @@ export default function DashboardPage() {
 
   const [loading, setLoading] =
     useState(true)
-    const [profile, setProfile] =
-  useState<any>(null)
+
+  const [profile, setProfile] =
+    useState<any>(null)
+
+  const [bio, setBio] =
+    useState('')
+
+  const [avatar, setAvatar] =
+    useState('👻')
 
   useEffect(() => {
 
-    async function loadMessages() {
+    async function loadDashboard() {
 
       const {
         data: authData,
@@ -40,14 +46,30 @@ export default function DashboardPage() {
         return
       }
 
-      const { data: profileData } =
-  await supabase
-    .from('users')
-    .select('*')
-    .eq('id', user.id)
-    .single()
+      // profile
 
-setProfile(profileData)
+      const { data: profileData } =
+        await supabase
+          .from('users')
+          .select('*')
+          .eq('id', user.id)
+          .single()
+
+      setProfile(profileData)
+
+      if (profileData) {
+
+        setBio(
+          profileData.bio || ''
+        )
+
+        setAvatar(
+          profileData.avatar || '👻'
+        )
+      }
+
+      // messages
+
       const { data } =
         await supabase
           .from('messages')
@@ -64,160 +86,341 @@ setProfile(profileData)
           )
 
       setMessages(data || [])
-await supabase
 
-  .from('messages')
+      // mark as read
 
-  .update({
-    is_read: true,
-  })
+      await supabase
 
-  .eq(
-    'receiver_id',
-    user.id
-  )
+        .from('messages')
 
-  .eq(
-    'is_read',
-    false
-  )
+        .update({
+          is_read: true,
+        })
+
+        .eq(
+          'receiver_id',
+          user.id
+        )
+
+        .eq(
+          'is_read',
+          false
+        )
+
       setLoading(false)
     }
 
-    loadMessages()
+    loadDashboard()
 
   }, [router])
 
   return (
 
     <main className="
-  relative
-  min-h-screen
-  overflow-hidden
-  px-4
-  md:px-6
-  pt-32
-  pb-24
-">
+      relative
+      min-h-screen
+      overflow-hidden
+      px-4
+      md:px-6
+      pt-28
+      pb-24
+    ">
 
       <AuroraBackground />
       <FloatingStars />
       <Header />
 
       <div className="
-  w-full
-  max-w-5xl
-  mx-auto
-  relative
-  z-10
-">
+        max-w-5xl
+        mx-auto
+        relative
+        z-10
+      ">
+
+        {/* top profile section */}
 
         <div className="
-          flex
-          items-center
-          justify-between
+          glass
+          rounded-[36px]
+          border
+          border-white/10
+          p-6
+          md:p-8
           mb-10
         ">
 
-          <div>
+          <div className="
+            flex
+            flex-col
+            md:flex-row
+            items-start
+            md:items-center
+            justify-between
+            gap-8
+          ">
 
-            <h1 className="
-            text-3xl
-            md:text-5xl
-              font-bold
-              gradient-text
-              mb-2
+            {/* left */}
+
+            <div className="
+              flex
+              items-start
+              gap-5
             ">
-              Your Inbox 🌙
-            </h1>
 
-            <p className="
-              text-gray-400
-            ">
-              কেউ একজন কিছু বলতে চেয়েছিল 😭
-            </p>
- {
-  profile && (
+              {/* avatar */}
 
-    <div className="
-      mt-6
-      glass
-      rounded-[32px]
-      p-6
-      border
-      border-white/10
-      max-w-xl
-    ">
+              <div className="
+                text-6xl
+                shrink-0
+              ">
+                {avatar}
+              </div>
 
-      <p className="
+              {/* user info */}
+
+              <div>
+
+                <h1 className="
+                  text-3xl
+                  md:text-4xl
+                  font-bold
+                  gradient-text
+                  mb-2
+                ">
+                  @{profile?.username}
+                </h1>
+
+                <p className="
+                  text-gray-400
+                  text-sm
+                  mb-4
+                ">
+                  Your anonymous inbox
+                </p>
+
+                {/* bio input */}
+
+                <input
+
+                  type="text"
+
+                  value={bio}
+
+                  onChange={(e) =>
+                    setBio(
+                      e.target.value
+                    )
+                  }
+
+                  placeholder="
+                    Add a public bio...
+                  "
+
+                  className="
+                    w-full
+                    md:w-[320px]
+                    rounded-2xl
+                    border
+                    border-white/10
+                    bg-white/[0.03]
+                    px-4
+                    py-3
+                    text-sm
+                    text-white
+                    placeholder:text-gray-500
+                    outline-none
+                  "
+                />
+
+              </div>
+
+            </div>
+
+            {/* right */}
+
+<div className="
+  w-full
+  md:w-[340px]
+  mt-6
+">
+
+  {/* profile link */}
+
+  <div className="
+    px-4
+    py-4
+    rounded-2xl
+    bg-white/[0.04]
+    border
+    border-white/10
+    text-purple-200
+    text-sm
+    break-all
+    mb-4
+  ">
+
+    {window.location.origin}/u/{profile?.username}
+
+  </div>
+
+  {/* buttons */}
+
+  <div className="
+    flex
+    flex-wrap
+    gap-3
+  ">
+
+    <button
+
+      onClick={() => {
+
+        navigator.clipboard.writeText(
+          `${window.location.origin}/u/${profile?.username}`
+        )
+
+        alert(
+          'Link copied 😄'
+        )
+      }}
+
+      className="
+        flex-1
+        px-5
+        py-3
+        rounded-2xl
+        bg-gradient-to-r
+        from-purple-500
+        to-pink-500
         text-sm
-        text-gray-400
-        mb-4
-      ">
-        Your Inbox Link 🌙
-      </p>
+        font-medium
+      "
+    >
 
-      <div className="
-        flex
-        flex-col
-        sm:flex-row
-        gap-4
-      ">
+      Copy Link
 
-        <div className="
-          flex-1
-          px-4
-          py-3
-          rounded-2xl
-          bg-white/5
-          border
-          border-white/10
-          text-purple-200
-          break-all
-          text-sm
-        ">
+    </button>
 
-          {window.location.origin}/u/{profile.username}
+    <button
 
-        </div>
+      onClick={async () => {
 
-        <button
+        const {
+          data: authData,
+        } = await supabase
+          .auth
+          .getUser()
 
-          onClick={() => {
+        if (!authData.user)
+          return
 
-            navigator.clipboard.writeText(
-              `${window.location.origin}/u/${profile.username}`
-            )
+        await supabase
 
-            alert('Link copied 😄')
-          }}
+          .from('users')
 
-          className="
-            px-6
-            py-3
-            rounded-2xl
-            bg-gradient-to-r
-            from-purple-500
-            to-pink-500
-            text-sm
-            font-medium
-            whitespace-nowrap
-          "
-        >
+          .update({
+            bio,
+            avatar,
+          })
 
-          Copy Link
+          .eq(
+            'id',
+            authData.user.id
+          )
 
-        </button>
+        alert(
+          'Profile updated 😄'
+        )
+      }}
 
-      </div>
+      className="
+        flex-1
+        px-5
+        py-3
+        rounded-2xl
+        border
+        border-white/10
+        bg-white/[0.03]
+        text-sm
+      "
+    >
 
-    </div>
-  )
-}
+      Save
+
+    </button>
+
+  </div>
+
+</div>
+
+              
+          </div>
+
+          {/* avatar picker */}
+
+          <div className="
+            mt-8
+            flex
+            flex-wrap
+            gap-3
+          ">
+
+            {
+              [
+                '👻',
+                '😶',
+                '🖤',
+                '🫣',
+                '🐼',
+                '🎭',
+                '🌸',
+                '✨',
+                '🐈',
+                '🕊️',
+              ].map((emoji) => (
+
+                <button
+
+                  key={emoji}
+
+                  onClick={() =>
+                    setAvatar(emoji)
+                  }
+
+                  className={`
+                    text-2xl
+                    p-3
+                    rounded-2xl
+                    border
+                    transition
+
+                    ${
+                      avatar === emoji
+
+                      ? `
+                        border-pink-500
+                        bg-pink-500/10
+                      `
+
+                      : `
+                        border-white/10
+                        bg-white/[0.03]
+                      `
+                    }
+                  `}
+                >
+
+                  {emoji}
+
+                </button>
+              ))
+            }
 
           </div>
 
         </div>
+
+        {/* messages */}
 
         {
           loading
@@ -225,6 +428,7 @@ await supabase
           ? (
 
             <div className="
+              text-center
               text-gray-400
             ">
               Loading...
@@ -252,125 +456,130 @@ await supabase
               space-y-8
             ">
 
-              {messages.map(
-                (item) => (
+              {
+                messages.map(
+                  (item) => (
 
-                  <div
+                    <div
 
-                    key={item.id}
+                      key={item.id}
 
-                    className="
-  glass
-rounded-[32px]
-p-8
-border
-border-white/10
-backdrop-blur-xl
-transition-all
-hover:border-pink-500/20
-"
-                  >
-{
-  !item.is_read && (
+                      className="
+                        glass
+                        rounded-[32px]
+                        p-6
+                        md:p-8
+                        border
+                        border-white/10
+                        backdrop-blur-xl
+                        transition-all
+                        hover:border-pink-500/20
+                      "
+                    >
 
-    <div className="
-      mb-4
-      inline-flex
-      items-center
-      gap-2
-      rounded-full
-      bg-pink-500/15
-      border
-      border-pink-500/20
-      px-3
-      py-1
-      text-xs
-      text-pink-300
-    ">
+                      {
+                        !item.is_read && (
 
-      ● New Message
+                          <div className="
+                            mb-4
+                            inline-flex
+                            items-center
+                            gap-2
+                            rounded-full
+                            bg-pink-500/15
+                            border
+                            border-pink-500/20
+                            px-3
+                            py-1
+                            text-xs
+                            text-pink-300
+                          ">
 
-    </div>
-  )
-}
-                    <div className="
-                      inline-block
-                      mb-4
-                      px-4
-                      py-2
-                      rounded-full
-                      bg-purple-500/20
-                      text-purple-300
-                      text-sm
-                    ">
-                      🌙 {item.vibe}
-                    </div>
+                            ● New Message
 
-                    <p className="
-                      text-xl
+                          </div>
+                        )
+                      }
+
+                      <div className="
+                        inline-block
+                        mb-4
+                        px-4
+                        py-2
+                        rounded-full
+                        bg-purple-500/20
+                        text-purple-300
+                        text-sm
+                      ">
+                        {item.vibe}
+                      </div>
+
+                      <p className="
+                        text-xl
                         md:text-2xl
-                      leading-relaxed
-                      text-gray-100
-                      whitespace-pre-wrap
-                    ">
-                      {item.message}
-                    </p>
+                        leading-relaxed
+                        text-gray-100
+                        whitespace-pre-wrap
+                      ">
+                        {item.message}
+                      </p>
 
-                    <div className="
-  mt-6
-  flex
-  items-center
-  justify-between
-  gap-4
-">
+                      <div className="
+                        mt-6
+                        flex
+                        items-center
+                        justify-between
+                        gap-4
+                      ">
 
-  <div className="
-    text-sm
-    text-gray-500
-  ">
-    সম্পূর্ণ anonymous 😄
-  </div>
+                        <div className="
+                          text-sm
+                          text-gray-500
+                        ">
+                          anonymous
+                        </div>
 
-  <button
+                        <button
 
-    onClick={async () => {
+                          onClick={async () => {
 
-      const { error } =
-        await supabase
-          .from('messages')
-          .update({
-            is_public: true,
-          })
-          .eq('id', item.id)
+                            const { error } =
+                              await supabase
+                                .from('messages')
+                                .update({
+                                  is_public: true,
+                                })
+                                .eq('id', item.id)
 
-      if (!error) {
+                            if (!error) {
 
-        alert(
-          'Shared to wall 😭🔥'
-        )
-      }
-    }}
+                              alert(
+                                'Shared to wall 😄'
+                              )
+                            }
+                          }}
 
-    className="
-      px-4
-      py-2
-      rounded-xl
-      bg-gradient-to-r
-      from-purple-500
-      to-pink-500
-      text-sm
-    "
-  >
+                          className="
+                            px-4
+                            py-2
+                            rounded-xl
+                            bg-gradient-to-r
+                            from-purple-500
+                            to-pink-500
+                            text-sm
+                          "
+                        >
 
-    🌙 Share to Wall
+                          Share to Wall
 
-  </button>
+                        </button>
 
-</div>
+                      </div>
 
-                  </div>
+                    </div>
+                  )
                 )
-              )}
+              }
 
             </div>
           )
