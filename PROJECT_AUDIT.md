@@ -149,6 +149,7 @@ After remediation, `npm audit --omit=dev` reports two moderate PostCSS advisorie
 - `npm run build`: passed; all 14 routes compiled/generated.
 - `npm audit --omit=dev`: two moderate upstream nested PostCSS findings remain as documented.
 - `git diff --check`: passed.
+- Vercel production build: passed for the 18-route visual-system release; production alias is `https://keu-ekjon.vercel.app`.
 
 ## Next priorities
 

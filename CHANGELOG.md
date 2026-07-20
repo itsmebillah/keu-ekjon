@@ -11,6 +11,8 @@ All notable product releases are documented here.
 
 ## [0.3.0] — 2026-07-20
 
+Production: `https://keu-ekjon.vercel.app`
+
 ### Changed
 
 - Redesigned the complete application around a unified warm, premium, letter-first visual system.
@@ -26,6 +28,7 @@ All notable product releases are documented here.
 - PWA shortcuts for writing, inbox, and wall.
 - Viewport containment rules that prevent min-content overflow across target phone widths.
 - `ROADMAP.md`, `DECISIONS.md`, and `CHANGELOG.md` living documents.
+- Successful Vercel production release of the cohesive mobile redesign.
 
 ### Removed
 
