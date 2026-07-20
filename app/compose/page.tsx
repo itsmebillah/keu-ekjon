@@ -10,44 +10,25 @@ import Header from '@/components/layout/Header'
 
 export default function ComposePage() {
 
-  const [recipient, setRecipient] = useState('')
-  const [message, setMessage] = useState('')
+  const [draft] = useState(() => {
+    if (typeof window === 'undefined') return null
+    try {
+      return JSON.parse(localStorage.getItem('message_draft') ?? 'null') as {
+        recipient?: string; message?: string; vibe?: string
+      } | null
+    } catch { return null }
+  })
+  const [recipient, setRecipient] = useState(draft?.recipient ?? '')
+  const [message, setMessage] = useState(draft?.message ?? '')
 
   const [selectedVibe, setSelectedVibe] =
-    useState('মনের কথা')
+    useState(draft?.vibe ?? 'মনের কথা')
 
   const [loading, setLoading] =
     useState(false)
 
   const [sent, setSent] =
     useState<string | boolean>(false)
-
-  // LOAD DRAFT
-
-  useEffect(() => {
-
-    const draft =
-      localStorage.getItem('message_draft')
-
-    if (draft) {
-
-      const {
-        message: savedMsg,
-        vibe: savedVibe,
-        recipient: savedRecipient
-      } = JSON.parse(draft)
-
-      if (savedMsg)
-        setMessage(savedMsg)
-
-      if (savedVibe)
-        setSelectedVibe(savedVibe)
-
-      if (savedRecipient)
-        setRecipient(savedRecipient)
-    }
-
-  }, [])
 
   // SAVE DRAFT
 
@@ -64,40 +45,6 @@ export default function ComposePage() {
     )
 
   }, [message, selectedVibe, recipient])
-
-  // CTRL + ENTER SEND
-
-  useEffect(() => {
-
-    const handleKeyDown = (
-      e: any
-    ) => {
-
-      if (
-        (e.ctrlKey || e.metaKey) &&
-        e.key === 'Enter'
-      ) {
-
-        const fakeEvent = {
-          preventDefault: () => {},
-        } as React.FormEvent
-
-        handleSubmit(fakeEvent)
-      }
-    }
-
-    window.addEventListener(
-      'keydown',
-      handleKeyDown
-    )
-
-    return () =>
-      window.removeEventListener(
-        'keydown',
-        handleKeyDown
-      )
-
-  }, [message, recipient])
 
   // SUBMIT
 
@@ -180,7 +127,7 @@ export default function ComposePage() {
         )
       }
 
-    } catch (error) {
+    } catch {
 
       toast.error(
         'Something went wrong'
@@ -204,7 +151,7 @@ export default function ComposePage() {
         flex
         items-center
         justify-center
-        px-6
+        px-4 sm:px-6 pt-24 pb-8
         overflow-hidden
       ">
 
@@ -229,7 +176,7 @@ export default function ComposePage() {
             className="
               glass
               rounded-3xl
-              p-10
+              p-6 sm:p-10
               text-center
               max-w-xl
               w-full
@@ -246,7 +193,7 @@ export default function ComposePage() {
             </div>
 
             <h1 className="
-              text-4xl
+              text-3xl sm:text-4xl
               font-bold
               gradient-text
               mb-4
@@ -311,6 +258,7 @@ export default function ComposePage() {
                   </span>
 
                   <button
+                    type="button"
 
                     onClick={() => {
 
@@ -354,6 +302,7 @@ export default function ComposePage() {
             </div>
 
             <button
+              type="button"
 
               onClick={() =>
                 setSent(false)
@@ -390,8 +339,8 @@ export default function ComposePage() {
       flex
       items-center
       justify-center
-      px-6
-      py-20
+      px-4 sm:px-6
+      pt-24 pb-8 sm:py-28
       overflow-hidden
     ">
 
@@ -413,11 +362,11 @@ export default function ComposePage() {
 
         className="
           w-full
-          max-w-10xl
+          max-w-2xl
           mx-auto
           glass
           rounded-3xl
-          p-8
+          p-5 sm:p-8
           relative
           z-10
         "
@@ -429,7 +378,7 @@ export default function ComposePage() {
         ">
 
           <h1 className="
-            text-4xl
+            text-3xl sm:text-4xl
             font-bold
             gradient-text
             mb-3
@@ -452,7 +401,7 @@ export default function ComposePage() {
 
           <div>
 
-            <label className="
+            <label htmlFor="recipient" className="
               block
               mb-2
               text-sm
@@ -462,6 +411,7 @@ export default function ComposePage() {
             </label>
 
             <input
+              id="recipient"
 
               type="text"
 
@@ -480,7 +430,7 @@ export default function ComposePage() {
               className="
                 w-full
                 px-5
-                py-3
+                min-h-12 py-3
                 rounded-xl
                 bg-white/5
                 border
@@ -497,14 +447,14 @@ export default function ComposePage() {
 
           <div>
 
-            <label className="
+            <span className="
               block
               mb-3
               text-sm
               text-gray-300
             ">
               এটা কেমন ধরনের কথা?
-            </label>
+            </span>
 
             <div className="
   flex
@@ -523,6 +473,7 @@ export default function ComposePage() {
     ].map((vibe) => (
 
       <button
+        type="button"
 
         key={vibe}
 
@@ -532,7 +483,7 @@ export default function ComposePage() {
 
         className={`
           px-4
-          py-2
+          min-h-11 py-2
           rounded-2xl
           border
           text-sm
@@ -570,7 +521,7 @@ export default function ComposePage() {
 
           <div>
 
-            <label className="
+            <label htmlFor="message" className="
               block
               mb-2
               text-sm
@@ -580,8 +531,10 @@ export default function ComposePage() {
             </label>
 
             <textarea
+              id="message"
+              maxLength={2000}
 
-              rows={7}
+              rows={6}
 
               value={message}
 

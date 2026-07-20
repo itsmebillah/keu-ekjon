@@ -34,7 +34,7 @@ export default function SignupPage() {
     e.preventDefault()
 
     if (
-      !username ||
+      !/^[a-zA-Z0-9_]{3,30}$/.test(username) ||
       !email ||
       !password
     ) {
@@ -119,7 +119,7 @@ export default function SignupPage() {
       flex
       items-center
       justify-center
-      px-6
+      px-4 sm:px-6 pt-24 pb-8
       overflow-hidden
     ">
 
@@ -132,13 +132,13 @@ export default function SignupPage() {
         max-w-md
         glass
         rounded-[32px]
-        p-8
+        p-5 sm:p-8
         relative
         z-10
       ">
 
         <h1 className="
-          text-4xl
+          text-3xl sm:text-4xl
           font-bold
           gradient-text
           text-center
@@ -153,6 +153,12 @@ export default function SignupPage() {
         >
 
           <input
+            aria-label="Username"
+            autoComplete="username"
+            minLength={3}
+            maxLength={30}
+            pattern="[A-Za-z0-9_]+"
+            required
 
             type="text"
 
@@ -169,7 +175,7 @@ export default function SignupPage() {
             className="
               w-full
               px-5
-              py-3
+              min-h-12 py-3
               rounded-xl
               bg-white/5
               border
@@ -179,6 +185,9 @@ export default function SignupPage() {
           />
 
           <input
+            aria-label="Email address"
+            autoComplete="email"
+            required
 
             type="email"
 
@@ -195,7 +204,7 @@ export default function SignupPage() {
             className="
               w-full
               px-5
-              py-3
+              min-h-12 py-3
               rounded-xl
               bg-white/5
               border
@@ -205,6 +214,10 @@ export default function SignupPage() {
           />
 
           <input
+            aria-label="Password"
+            autoComplete="new-password"
+            minLength={6}
+            required
 
             type="password"
 
@@ -221,7 +234,7 @@ export default function SignupPage() {
             className="
               w-full
               px-5
-              py-3
+              min-h-12 py-3
               rounded-xl
               bg-white/5
               border

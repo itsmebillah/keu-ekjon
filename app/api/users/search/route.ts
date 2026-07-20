@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 
-import { supabase }
-from '@/lib/supabase/client'
+import { createAnonServerClient } from '@/lib/supabase/server'
 
 export async function GET(
   req: Request
@@ -16,11 +15,13 @@ export async function GET(
     const query =
       searchParams.get('q')
 
-    if (!query) {
+    if (!query?.trim()) {
 
       return NextResponse.json([])
     }
 
+    const safeQuery = query.trim().slice(0, 40).replace(/[%_,]/g, '')
+    const supabase = createAnonServerClient()
     const {
       data,
       error,
@@ -34,7 +35,7 @@ export async function GET(
 
       .ilike(
         'username',
-        `%${query}%`
+        `%${safeQuery}%`
       )
 
       .limit(8)

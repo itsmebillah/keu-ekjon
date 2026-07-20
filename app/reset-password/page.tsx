@@ -8,6 +8,7 @@ import FloatingStars from '@/components/animations/FloatingStars'
 import Header from '@/components/layout/Header'
 
 import { supabase } from '@/lib/supabase/client'
+import toast from 'react-hot-toast'
 
 export default function ResetPasswordPage() {
 
@@ -45,6 +46,8 @@ export default function ResetPasswordPage() {
         router.push('/login')
 
       }, 2500)
+    } else {
+      toast.error(error.message)
     }
   }
 
@@ -57,7 +60,7 @@ export default function ResetPasswordPage() {
       items-center
       justify-center
       px-4
-      overflow-hidden
+      overflow-hidden pt-24 pb-8
     ">
 
       <AuroraBackground />
@@ -71,7 +74,7 @@ export default function ResetPasswordPage() {
         max-w-md
         glass
         rounded-[32px]
-        p-8
+        p-5 sm:p-8
       ">
 
         <h1 className="
@@ -93,6 +96,10 @@ export default function ResetPasswordPage() {
         </p>
 
         <input
+          aria-label="New password"
+          autoComplete="new-password"
+          minLength={6}
+          required
 
           type="password"
 

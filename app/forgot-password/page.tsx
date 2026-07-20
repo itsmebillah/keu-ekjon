@@ -7,6 +7,7 @@ import FloatingStars from '@/components/animations/FloatingStars'
 import Header from '@/components/layout/Header'
 
 import { supabase } from '@/lib/supabase/client'
+import toast from 'react-hot-toast'
 
 export default function ForgotPasswordPage() {
 
@@ -40,6 +41,8 @@ export default function ForgotPasswordPage() {
     if (!error) {
 
       setSuccess(true)
+    } else {
+      toast.error(error.message)
     }
   }
 
@@ -52,7 +55,7 @@ export default function ForgotPasswordPage() {
       items-center
       justify-center
       px-4
-      overflow-hidden
+      overflow-hidden pt-24 pb-8
     ">
 
       <AuroraBackground />
@@ -66,7 +69,7 @@ export default function ForgotPasswordPage() {
         max-w-md
         glass
         rounded-[32px]
-        p-8
+        p-5 sm:p-8
       ">
 
         <h1 className="
@@ -88,6 +91,9 @@ export default function ForgotPasswordPage() {
         </p>
 
         <input
+          aria-label="Email address"
+          autoComplete="email"
+          required
 
           type="email"
 

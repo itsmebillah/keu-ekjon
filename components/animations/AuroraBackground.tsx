@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 
 export default function AuroraBackground() {
   return (
-    <div className="fixed inset-0 overflow-hidden -z-20">
+    <div aria-hidden="true" className="fixed inset-0 overflow-hidden -z-20">
 
       <motion.div
         animate={{

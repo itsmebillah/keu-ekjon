@@ -8,6 +8,8 @@ import FloatingStars from '@/components/animations/FloatingStars'
 import Header from '@/components/layout/Header'
 
 import { supabase } from '@/lib/supabase/client'
+import type { Message, Profile } from '@/lib/types'
+import toast from 'react-hot-toast'
 
 export default function UserInboxPage() {
 
@@ -17,7 +19,8 @@ export default function UserInboxPage() {
     params.username as string
 
   const [profile, setProfile] =
-    useState<any>(null)
+    useState<Profile | null>(null)
+  const [profileLoading, setProfileLoading] = useState(true)
 
   const [message, setMessage] =
     useState('')
@@ -28,7 +31,7 @@ export default function UserInboxPage() {
   const [success, setSuccess] =
     useState(false)
 const [selectedMessage, setSelectedMessage] =
-  useState<any>(null)
+  useState<Message | null>(null)
   const [selectedVibe, setSelectedVibe] =
     useState('🌙 না বলা কথা')
 
@@ -51,6 +54,7 @@ const [selectedMessage, setSelectedMessage] =
           .single()
 
       setProfile(data)
+      setProfileLoading(false)
     }
 
     if (username) {
@@ -104,10 +108,12 @@ const [selectedMessage, setSelectedMessage] =
         setSuccess(false)
 
       }, 3000)
+    } else {
+      toast.error(error.message)
     }
   }
 
-  if (!profile) {
+  if (profileLoading) {
 
     return (
 
@@ -119,7 +125,7 @@ const [selectedMessage, setSelectedMessage] =
         text-gray-400
       ">
 
-        Loading...
+Loading...
 {
   selectedMessage && (
 
@@ -228,6 +234,14 @@ const [selectedMessage, setSelectedMessage] =
     )
   }
 
+  if (!profile) {
+    return (
+      <main className="min-h-dvh grid place-items-center px-4 text-center">
+        <div><h1 className="text-2xl font-bold">User not found</h1><p className="mt-2 text-gray-400">This profile may have been removed.</p></div>
+      </main>
+    )
+  }
+
   return (
 
     <main className="
@@ -246,7 +260,7 @@ const [selectedMessage, setSelectedMessage] =
       <div className="
         relative
         z-10
-        max-w-8xl
+        max-w-2xl
         mx-auto
       ">
 
@@ -254,10 +268,10 @@ const [selectedMessage, setSelectedMessage] =
 
         <div className="
           glass
-          rounded-[36px]
+          rounded-[28px] sm:rounded-[36px]
           border
           border-white/10
-          p-8
+          p-5 sm:p-8
           text-center
         ">
 
@@ -275,7 +289,7 @@ const [selectedMessage, setSelectedMessage] =
           {/* username */}
 
           <h1 className="
-            text-4xl
+            text-3xl sm:text-4xl break-all
             font-bold
             gradient-text
             mb-3
@@ -323,6 +337,7 @@ const [selectedMessage, setSelectedMessage] =
               ].map((vibe) => (
 
                 <button
+                  type="button"
 
                   key={vibe}
 
@@ -332,7 +347,7 @@ const [selectedMessage, setSelectedMessage] =
 
                   className={`
                     px-4
-                    py-3
+                    min-h-11 py-2
                     rounded-2xl
                     text-sm
                     border
@@ -367,6 +382,8 @@ const [selectedMessage, setSelectedMessage] =
           {/* textarea */}
 
           <textarea
+            aria-label={`Anonymous message to ${profile.username}`}
+            maxLength={2000}
 onInput={(e) => {
 
   const target =

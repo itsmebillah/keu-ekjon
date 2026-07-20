@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-import { supabase } from '@/lib/supabase/client'
+import { createAnonServerClient } from '@/lib/supabase/server'
 
 export async function POST(req: Request) {
 
@@ -8,7 +8,8 @@ export async function POST(req: Request) {
 
     const body = await req.json()
 
-    const { token, emoji } = body
+    const token = typeof body.token === 'string' ? body.token.trim() : ''
+    const emoji = typeof body.emoji === 'string' ? body.emoji.trim() : ''
 
     // validation
 
@@ -23,9 +24,13 @@ export async function POST(req: Request) {
         }
       )
     }
+    if (token.length > 64 || emoji.length > 16) {
+      return NextResponse.json({ error: 'Invalid field length' }, { status: 400 })
+    }
 
     // insert reaction
 
+    const supabase = createAnonServerClient()
     const { error } = await supabase
       .from('reactions')
       .insert([

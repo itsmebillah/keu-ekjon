@@ -1,7 +1,3 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-
 interface Star {
   id: number
   size: number
@@ -12,23 +8,21 @@ interface Star {
 }
 
 export default function FloatingStars() {
-  const [stars, setStars] = useState<Star[]>([])
-
-  useEffect(() => {
-    const generatedStars = Array.from({ length: 70 }).map((_, i) => ({
+  const stars: Star[] = Array.from({ length: 36 }).map((_, i) => {
+    const seeded = (i * 9301 + 49297) % 233280
+    const value = seeded / 233280
+    return {
       id: i,
-      size: Math.random() * 3 + 1,
-      top: Math.random() * 100,
-      left: Math.random() * 100,
-      opacity: Math.random(),
-      duration: 2 + Math.random() * 5,
-    }))
-
-    setStars(generatedStars)
-  }, [])
+      size: 1 + (i % 3),
+      top: (value * 137) % 100,
+      left: (value * 251) % 100,
+      opacity: .25 + (i % 5) * .12,
+      duration: 3 + (i % 5),
+    }
+  })
 
   return (
-    <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div aria-hidden="true" className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
       {stars.map((star) => (
         <div
           key={star.id}

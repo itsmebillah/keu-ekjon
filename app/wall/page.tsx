@@ -8,13 +8,15 @@ import FloatingStars from '@/components/animations/FloatingStars'
 import Header from '@/components/layout/Header'
 
 import { supabase } from '@/lib/supabase/client'
+import type { Message, UserSearchResult } from '@/lib/types'
+import type { User } from '@supabase/supabase-js'
 
 export default function WallPage() {
 
   const [messages, setMessages] =
-    useState<any[]>([])
+    useState<Message[]>([])
     const [selectedMessage, setSelectedMessage] =
-  useState<any>(null)
+  useState<Message | null>(null)
 
   const [loading, setLoading] =
     useState(true)
@@ -23,9 +25,9 @@ export default function WallPage() {
     useState('')
 
   const [users, setUsers] =
-    useState<any[]>([])
+    useState<UserSearchResult[]>([])
     const [currentUser, setCurrentUser] =
-  useState<any>(null)
+  useState<User | null>(null)
 
 const [reactedPosts, setReactedPosts] =
   useState<string[]>([])
@@ -99,7 +101,7 @@ setCurrentUser(
 
         const response =
           await fetch(
-            `/api/users/search?q=${search}`
+            `/api/users/search?q=${encodeURIComponent(search.trim())}`
           )
 
         const data =
@@ -142,7 +144,7 @@ setCurrentUser(
 
       <div className="
         w-full
-        max-w-8xl
+        max-w-7xl
         mx-auto
         relative
         z-10
@@ -156,7 +158,7 @@ setCurrentUser(
         ">
 
           <h1 className="
-            text-4xl
+            text-3xl sm:text-4xl
             md:text-6xl
             font-bold
             gradient-text
@@ -183,6 +185,7 @@ setCurrentUser(
           ">
 
             <input
+              aria-label="Search users"
 
               type="text"
 
@@ -206,7 +209,7 @@ setCurrentUser(
                 bg-white/[0.04]
                 backdrop-blur-xl
                 px-5
-                py-4
+                min-h-12 py-3
                 text-white
                 outline-none
                 placeholder:text-gray-500
@@ -317,7 +320,7 @@ gap-6
                       className="
                         glass
                         rounded-[32px]
-                        p-6
+                        p-5 sm:p-6
                         md:p-8
                         border
                         border-white/10
@@ -342,7 +345,7 @@ gap-6
 
                       <p className="
                         text-lg
-                        md:text-1xl
+                        md:text-xl
                         break-words
                         leading-8
                         text-gray-100
@@ -357,6 +360,7 @@ gap-6
         ...
 
         <button
+          type="button"
 
           onClick={() =>
             setSelectedMessage(item)
@@ -364,7 +368,7 @@ gap-6
 
           className="
             ml-2
-            text-pink-300
+            min-h-11 text-pink-300
           "
         >
 
@@ -413,6 +417,8 @@ gap-6
   ">
 
     <button
+      type="button"
+      aria-label={`React to message from ${item.receiver_username ?? 'anonymous user'}`}
 
   onClick={async () => {
 
@@ -561,8 +567,7 @@ gap-6
   }}
 
   className={`
-    px-4
-    py-2
+    min-h-11 px-4 py-2
     rounded-full
     border
     text-sm
@@ -621,7 +626,7 @@ gap-6
       justify-center
       bg-black/70
       backdrop-blur-md
-      px-4
+      px-3 sm:px-4
     ">
 
       <div className="
@@ -635,13 +640,15 @@ gap-6
   border-[#d8c7a0]
   bg-[#fffaf0]
   text-[#3b2f1e]
-  p-8
+  p-5 sm:p-8
   shadow-2xl
 ">
 
   {/* close */}
 
   <button
+    type="button"
+    aria-label="Close message"
 
     onClick={() =>
       setSelectedMessage(null)

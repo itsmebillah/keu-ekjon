@@ -8,13 +8,15 @@ import FloatingStars from '@/components/animations/FloatingStars'
 import Header from '@/components/layout/Header'
 
 import { supabase } from '@/lib/supabase/client'
+import type { Message, Profile } from '@/lib/types'
+import toast from 'react-hot-toast'
 
 export default function DashboardPage() {
 
   const router = useRouter()
 
   const [messages, setMessages] =
-    useState<any[]>([])
+    useState<Message[]>([])
 const unreadCount =
 
   messages.filter(
@@ -24,7 +26,7 @@ const unreadCount =
     useState(true)
 
   const [profile, setProfile] =
-    useState<any>(null)
+    useState<Profile | null>(null)
 
   const [bio, setBio] =
     useState('')
@@ -32,7 +34,7 @@ const unreadCount =
   const [avatar, setAvatar] =
     useState('👻')
 const [selectedMessage, setSelectedMessage] =
-  useState<any>(null)
+  useState<Message | null>(null)
   useEffect(() => {
 
     async function loadDashboard() {
@@ -121,11 +123,11 @@ const [selectedMessage, setSelectedMessage] =
 
         <div className="
           glass
-          rounded-[36px]
+          rounded-[28px] sm:rounded-[36px]
           w-full
           border
           border-white/10
-          p-8
+          p-5 sm:p-8
           text-center
           mb-10
         ">
@@ -150,7 +152,7 @@ const [selectedMessage, setSelectedMessage] =
 ">
 
   <h1 className="
-    text-4xl
+    text-2xl sm:text-4xl break-all
     font-bold
     gradient-text
   ">
@@ -198,12 +200,12 @@ const [selectedMessage, setSelectedMessage] =
               )
             }
 
-            placeholder="
-              Add a public bio...
-            "
+            aria-label="Public bio"
+            maxLength={160}
+            placeholder="Add a public bio..."
 
             className="
-              w-109
+              w-full max-w-md
               rounded-2xl
               border
               border-white/10
@@ -260,9 +262,7 @@ const [selectedMessage, setSelectedMessage] =
   : ''}/u/${profile?.username}`
                 )
 
-                alert(
-                  'Link copied 😄'
-                )
+                toast.success('Link copied 😄')
               }}
 
               className="
@@ -294,7 +294,7 @@ const [selectedMessage, setSelectedMessage] =
                 if (!authData.user)
                   return
 
-                await supabase
+                const { error } = await supabase
 
                   .from('users')
 
@@ -308,14 +308,9 @@ const [selectedMessage, setSelectedMessage] =
                     authData.user.id
                   )
 
-                alert(
-                  'Profile updated 😄'
-                )
-                setProfile({
-  ...profile,
-  bio,
-  avatar,
-})
+                if (error) { toast.error(error.message); return }
+                toast.success('Profile updated 😄')
+                if (profile) setProfile({ ...profile, bio, avatar })
               }}
 
               className="
@@ -368,7 +363,7 @@ const [selectedMessage, setSelectedMessage] =
 
                   className={`
                     text-2xl
-                    p-3
+                    min-w-12 min-h-12 p-2
                     rounded-2xl
                     border
                     transition
@@ -450,8 +445,8 @@ gap-6
 
                       className="
                         glass
-                        rounded-[32px]
-                        p-6
+                        rounded-[24px] sm:rounded-[32px]
+                        p-5 sm:p-6
                         border
                         border-white/10
                       "
@@ -460,7 +455,7 @@ gap-6
                       <div className="
                         inline-block
                         mb-4
-                        px-4 md:px-8 lg:px-12
+                        px-4
                         py-2
                         rounded-full
                         bg-purple-500/20
@@ -574,9 +569,7 @@ gap-6
                                 item.id
                               )
 
-                            alert(
-                              'Shared to wall 😄'
-                            )
+                            toast.success('Shared to wall 😄')
                           }}
 
                           className="
@@ -618,7 +611,7 @@ gap-6
       justify-center
       bg-black/60
       backdrop-blur-md
-      px-4
+      px-3 sm:px-4
     ">
 
       <div className="
@@ -632,14 +625,14 @@ gap-6
   border-[#d9c8a2]
   bg-[#fffaf0]
   text-[#3b2f1e]
-  p-8
+  p-4 sm:p-8
   shadow-2xl
 ">
 
   {/* top bar */}
 
   <div className="
-    flex
+    flex flex-wrap gap-3
     items-center
     justify-between
     mb-8
@@ -667,7 +660,7 @@ gap-6
     </button>
 
     <div className="
-      text-sm
+      text-xs sm:text-sm
       opacity-60
     ">
 
@@ -735,7 +728,7 @@ gap-6
 
   <div className="
     absolute
-    left-10
+    left-6 sm:left-10
     top-0
     bottom-0
     border-l-2
@@ -747,12 +740,12 @@ gap-6
   <div className="
     relative
     z-10
-    px-16
-    py-12
+    pl-10 pr-5 sm:px-16
+    py-8 sm:py-12
   ">
 
     <p className="
-      text-[22px]
+      text-lg sm:text-[22px]
       leading-[40px]
       whitespace-pre-wrap
       font-serif

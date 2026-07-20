@@ -2,7 +2,8 @@ import AuroraBackground from '@/components/animations/AuroraBackground'
 import FloatingStars from '@/components/animations/FloatingStars'
 import Header from '@/components/layout/Header'
 
-import { supabase } from '@/lib/supabase/client'
+import { createAnonServerClient } from '@/lib/supabase/server'
+import { notFound } from 'next/navigation'
 
 interface MessagePageProps {
   params: Promise<{
@@ -15,6 +16,7 @@ export default async function MessagePage({
 }: MessagePageProps) {
 
   const { token } = await params
+  const supabase = createAnonServerClient()
 
   const { data: message } = await supabase
     .from('messages')
@@ -22,28 +24,7 @@ export default async function MessagePage({
     .eq('token', token)
     .single()
 
-  if (!message) {
-
-    return (
-
-      <main className="
-        min-h-screen
-        flex
-        items-center
-        justify-center
-        px-6
-      ">
-
-        <div className="
-          text-center
-          text-gray-400
-        ">
-          Message not found 😔
-        </div>
-
-      </main>
-    )
-  }
+  if (!message) notFound()
 
   return (
 
@@ -53,8 +34,8 @@ export default async function MessagePage({
       flex
       items-center
       justify-center
-      px-6
-      py-20
+      px-4 sm:px-6
+      pt-24 pb-8 sm:py-28
       overflow-hidden
     ">
 
@@ -67,8 +48,8 @@ export default async function MessagePage({
   max-w-2xl
   glass
   overflow-hidden
-  rounded-[40px]
-  p-8
+  rounded-[28px] sm:rounded-[40px]
+  p-5 sm:p-8
   md:p-12
   relative
   z-10
@@ -134,7 +115,7 @@ export default async function MessagePage({
   whitespace-pre-wrap
   bg-black/20
   rounded-[32px]
-  p-8
+  p-5 sm:p-8
   border
   border-white/10
   overflow-hidden
@@ -149,8 +130,8 @@ export default async function MessagePage({
     mt-8
     flex
     items-center
-    justify-between
-text-sm
+    justify-between gap-4
+text-xs sm:text-sm
 font-medium
 text-pink-300
 tracking-wide
