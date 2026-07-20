@@ -21,4 +21,4 @@ npm run typecheck
 npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000). See `PROJECT_AUDIT.md` for architecture, operational risks, and prioritized follow-up work.
+Open [http://localhost:3000](http://localhost:3000). See `PROJECT_PRODUCT.md` for the product source of truth and `PROJECT_AUDIT.md` for architecture, operational risks, and prioritized follow-up work.

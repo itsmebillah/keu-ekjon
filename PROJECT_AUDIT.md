@@ -2,6 +2,8 @@
 
 Audit date: 2026-07-20
 
+Product vision, journeys, business rules, design language, and roadmap are maintained in `PROJECT_PRODUCT.md`.
+
 ## Executive summary
 
 Keu Ekjon is a mobile-first anonymous messaging application built with Next.js App Router, React, Tailwind CSS, and Supabase. The primary flows are public-wall discovery, authentication, public profile/message submission, a private link-based message view, and an authenticated inbox/profile dashboard.
@@ -41,12 +43,13 @@ Expected database entities inferred from usage are `users`, `messages`, `message
 | Build | Healthy | Production build completes on Next.js 16.2.10. |
 | Type safety | Healthy | Strict type check passes; application `any` usage removed. |
 | Lint | Healthy | ESLint completes with zero warnings/errors. |
-| Mobile UI | Improved | Spacing, typography, touch targets, wrapping, and modal padding normalized. |
+| Mobile UI | Improved | Spacing, typography, touch targets, wrapping, modal padding, safe areas, and installed-app behavior normalized. |
 | Accessibility | Improved | Language, focus, reduced motion, labels, autocomplete, semantic links, and accessible names added. |
 | Data layer | At risk | Schema/migrations/RLS absent; direct client mutations depend on external policies. |
 | Error handling | Improved | Global error/not-found boundaries and operation feedback added. |
 | Automated tests | Missing | No unit, integration, browser, or accessibility suite. |
 | Observability | Missing | No structured logging, monitoring, analytics, or uptime checks. |
+| PWA | Foundation complete | Manifest, generated icons, install guidance, secure worker headers, and privacy-aware offline fallback added. |
 
 ## Bugs and issues fixed
 
@@ -68,6 +71,7 @@ Expected database entities inferred from usage are `users`, `messages`, `message
 - Removed remote Google Fonts CSS from the critical path.
 - Removed unused auth-helper, class utility, icon, email, and merge packages.
 - Added a dedicated `typecheck` script and updated project documentation.
+- Added a production PWA foundation without caching private messages or API responses.
 
 ## Mobile and UI findings addressed
 

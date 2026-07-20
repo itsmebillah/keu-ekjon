@@ -1,0 +1,58 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+
+interface InstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
+}
+
+export default function PwaManager() {
+  const [installEvent, setInstallEvent] = useState<InstallPromptEvent | null>(null)
+  const [dismissed, setDismissed] = useState(() => typeof window !== 'undefined' && localStorage.getItem('pwa-prompt-dismissed') === 'true')
+  const [isIOS] = useState(() => typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent))
+  const [isStandalone] = useState(() => typeof window !== 'undefined' && (window.matchMedia('(display-mode: standalone)').matches || ('standalone' in navigator && (navigator as Navigator & { standalone?: boolean }).standalone === true)))
+
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(() => undefined)
+    }
+
+    const capturePrompt = (event: Event) => {
+      event.preventDefault()
+      setInstallEvent(event as InstallPromptEvent)
+    }
+    window.addEventListener('beforeinstallprompt', capturePrompt)
+    return () => window.removeEventListener('beforeinstallprompt', capturePrompt)
+  }, [])
+
+  if (dismissed || isStandalone || (!installEvent && !isIOS)) return null
+
+  const dismiss = () => {
+    localStorage.setItem('pwa-prompt-dismissed', 'true')
+    setDismissed(true)
+  }
+
+  const install = async () => {
+    if (!installEvent) return
+    await installEvent.prompt()
+    await installEvent.userChoice
+    setInstallEvent(null)
+  }
+
+  return (
+    <aside aria-label="Install Keu Ekjon" className="fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-[120] mx-auto max-w-md rounded-2xl border border-white/10 bg-slate-950/95 p-4 shadow-2xl backdrop-blur-xl">
+      <div className="flex items-start gap-3">
+        <span aria-hidden="true" className="text-2xl">✉️</span>
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold">কেউ একজন ইনস্টল করুন</p>
+          <p className="mt-1 text-sm leading-6 text-gray-400">{isIOS ? 'Share মেনু থেকে “Add to Home Screen” বেছে নিন।' : 'হোম স্ক্রিন থেকে দ্রুত চিঠি লিখুন।'}</p>
+          <div className="mt-3 flex gap-2">
+            {installEvent && <button type="button" onClick={install} className="min-h-11 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 px-4 text-sm font-semibold">Install</button>}
+            <button type="button" onClick={dismiss} className="min-h-11 rounded-xl bg-white/5 px-4 text-sm text-gray-300">এখন নয়</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  )
+}
