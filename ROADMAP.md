@@ -23,6 +23,9 @@ Production confidence is still constrained by missing versioned Supabase migrati
 - Shared app shell, responsive navigation, paper, modal, auth, empty, loading, error, and offline primitives.
 - Mobile-first layouts with viewport/safe-area containment.
 - Installable PWA manifest, icons, shortcuts, service worker, and offline fallback.
+- Native route transitions, supported-device haptics, premium toasts, and connection feedback.
+- Notification center UI, versioned notification/subscription migration, push APIs, background registration, and service-worker delivery.
+- One validated server boundary for both anonymous letter-writing surfaces.
 - Reduced-motion behavior and baseline accessible form semantics.
 - Product, audit, roadmap, decision, and release documentation.
 
@@ -30,10 +33,11 @@ Production confidence is still constrained by missing versioned Supabase migrati
 
 Theme: Production trust foundation.
 
-- [ ] Check in Supabase schema migrations.
+- [ ] Apply and verify the checked-in notification migration in production Supabase.
 - [ ] Define and test RLS for every table/action.
 - [ ] Generate typed Supabase database definitions.
-- [ ] Unify both letter-submission paths behind one server boundary.
+- [x] Unify both letter-submission paths behind one server boundary.
+- [ ] Configure production VAPID and Supabase service-role secrets.
 - [ ] Add rate limiting and basic abuse prevention.
 - [ ] Add Playwright coverage at 360px, 390px, 412px, and 430px.
 - [ ] Add axe accessibility checks.
@@ -111,8 +115,7 @@ Theme: Production trust foundation.
 
 ## Technical Debt
 
-- Supabase migrations and RLS are external to source control.
-- Direct profile-page message insertion bypasses the compose API boundary.
+- Core-table migrations and RLS remain external; notification tables are now versioned.
 - Reaction counts are client read/modify/write rather than atomic.
 - Legacy `reactions` and current `message_reactions` models overlap.
 - Database-generated TypeScript types are absent.
@@ -126,7 +129,7 @@ Theme: Production trust foundation.
 - Add route-specific metadata and social share images.
 - Add message pagination and virtualized long collections if needed.
 - Add privacy-preserving error monitoring.
-- Add notification subscription storage and revocation.
+- Activate and device-test the implemented notification architecture after credentials and migration are available.
 - Test real installed behavior on Android and iOS hardware.
 - Evaluate a local Bengali reading font only if performance and licensing are acceptable.
 - Add encrypted offline drafts only after a threat-model review.

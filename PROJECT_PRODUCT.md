@@ -2,7 +2,7 @@
 
 Last updated: 2026-07-20
 
-Current release: 0.3.0 visual-system milestone.
+Current release: 0.4.0 native-interaction and notification architecture milestone.
 
 ## Product vision
 
@@ -96,6 +96,8 @@ Launches Keu Ekjon from the home screen, expects app-like safe-area behavior, fa
 - Public username search.
 - Public reactions.
 - Installable PWA manifest, generated icons, install guidance, safe areas, and privacy-aware offline fallback.
+- Natural route transitions, premium feedback toasts, connectivity feedback, and supported-device haptics.
+- In-app notification center and opt-in Web Push architecture; production activation requires its migration and secret configuration.
 
 ## Future roadmap
 

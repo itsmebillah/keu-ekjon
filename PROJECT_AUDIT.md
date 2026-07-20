@@ -51,6 +51,7 @@ Expected database entities inferred from usage are `users`, `messages`, `message
 | Automated tests | Missing | No unit, integration, browser, or accessibility suite. |
 | Observability | Missing | No structured logging, monitoring, analytics, or uptime checks. |
 | PWA | Foundation complete | Manifest, generated icons, install guidance, secure worker headers, and privacy-aware offline fallback added. |
+| Push notifications | Code complete, activation blocked | Migration, RLS, subscription API, delivery, worker, and center exist; required production credentials and applied migration are unavailable locally. |
 | Visual system | Healthy | Shared shell, paper, forms, auth, cards, modal, loading, empty, and error patterns replace per-page duplication. |
 
 ## Bugs and issues fixed
@@ -74,6 +75,8 @@ Expected database entities inferred from usage are `users`, `messages`, `message
 - Removed unused auth-helper, class utility, icon, email, and merge packages.
 - Added a dedicated `typecheck` script and updated project documentation.
 - Added a production PWA foundation without caching private messages or API responses.
+- Added native route motion, haptics, network feedback, notification center, background subscription refresh, and privacy-minimal push architecture.
+- Unified anonymous sends behind the validated API boundary.
 
 ## Mobile and UI findings addressed
 

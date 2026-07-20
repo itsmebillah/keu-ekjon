@@ -9,6 +9,27 @@ All notable product releases are documented here.
 - Versioned Supabase schema and RLS foundation.
 - Automated mobile and accessibility test suite.
 
+## [0.4.0] — 2026-07-20
+
+### Added
+
+- Native-feeling route transitions, supported-device haptics, premium toast styling, and connection feedback.
+- In-app notification center with read state and calm Bengali presentation.
+- Versioned notification and push-subscription schema with per-user RLS and automatic new-letter notification trigger.
+- Authenticated push subscription APIs, optional VAPID delivery, stale endpoint cleanup, and background subscription refresh.
+- Service-worker push display and focused notification-click navigation.
+
+### Changed
+
+- Unified all anonymous letter delivery through one validated server endpoint.
+- Reorganized the service worker around explicit public-static and private-route boundaries.
+- Kept notification navigation hidden until database and production credentials are fully configured.
+
+### Security
+
+- Push payloads contain no letter text or sender identity.
+- Dashboard, notification center, token letters, and API responses remain excluded from runtime caching.
+
 ## [0.3.0] — 2026-07-20
 
 Production: `https://keu-ekjon.vercel.app`

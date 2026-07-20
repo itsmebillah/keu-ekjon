@@ -15,7 +15,12 @@ export default function PwaManager() {
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(() => undefined)
+      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(async (registration) => {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          const subscription = await registration.pushManager?.getSubscription()
+          if (subscription) await fetch('/api/push/subscription', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(subscription) })
+        }
+      }).catch(() => undefined)
     }
 
     const capturePrompt = (event: Event) => {

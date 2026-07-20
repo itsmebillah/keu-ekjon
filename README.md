@@ -9,9 +9,15 @@ Create `.env.local` with these public Supabase project values:
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=
+VAPID_PRIVATE_KEY=
+VAPID_CONTACT_EMAIL=
+SUPABASE_SERVICE_ROLE_KEY=
 ```
 
 The Supabase schema and Row Level Security policies are currently managed outside this repository. Deployments must define `users`, `messages`, `message_reactions`, and `reactions` with policies matching the flows documented in `PROJECT_AUDIT.md`.
+
+Apply migrations from `supabase/migrations` before enabling their corresponding UI. Push navigation remains hidden until every push credential is configured, preventing a partial production experience.
 
 ```bash
 npm install

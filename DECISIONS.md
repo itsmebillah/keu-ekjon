@@ -89,3 +89,27 @@ Date: 2026-07-20
 Decision: Document responsive screen behavior in this release rather than commit screenshots produced by Windows headless Chromium, whose minimum layout viewport remained roughly 500px while the bitmap was cropped smaller.
 
 Reasoning: Evidence must be truthful. Automated device emulation will be added with Playwright; current code uses explicit viewport containment and passed static overflow/control audits.
+
+## D-012 — Notifications are quiet, opt-in, and privacy-minimal
+
+Date: 2026-07-20
+
+Decision: Notifications announce only that a new letter exists. They never contain letter text or sender information. Permission follows a clear user action, subscriptions belong to authenticated users under RLS, and navigation remains hidden until production infrastructure is configured.
+
+Reasoning: Re-engagement must not leak sensitive content, surprise users, or expose a half-configured feature.
+
+## D-013 — Native feel comes from behavior, not imitation
+
+Date: 2026-07-20
+
+Decision: Use fast restrained route transitions, supported-device haptics, safe-area navigation, premium feedback, honest offline states, and resilient startup behavior. Do not copy platform chrome or add ornamental motion.
+
+Reasoning: A flagship consumer app feels coherent and responsive. Platform mimicry ages poorly and can reduce accessibility.
+
+## D-014 — One server boundary owns anonymous delivery
+
+Date: 2026-07-20
+
+Decision: Both the recipient-profile writer and general composer submit through `/api/messages/send`. Notification dispatch and future rate limits attach to that boundary.
+
+Reasoning: Duplicate direct database writes caused behavior drift and made security, validation, and notification guarantees difficult to maintain.

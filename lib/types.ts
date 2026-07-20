@@ -24,3 +24,13 @@ export interface Message {
 export interface UserSearchResult {
   username: string
 }
+
+export interface AppNotification {
+  id: string
+  type: 'new_letter' | 'system'
+  title: string
+  body: string
+  href: string
+  read_at: string | null
+  created_at: string
+}

@@ -2,6 +2,7 @@ import './globals.css'
 import type { Metadata, Viewport } from 'next'
 import { Toaster } from 'react-hot-toast'
 import PwaManager from '@/components/pwa/PwaManager'
+import AppExperience from '@/components/app/AppExperience'
 
 export const metadata: Metadata = {
   title: { default: 'কেউ একজন', template: '%s · কেউ একজন' },
@@ -31,9 +32,9 @@ export default function RootLayout({
   return (
     <html lang="bn">
       <body suppressHydrationWarning>
-        <Toaster position="top-center" toastOptions={{ duration: 4000 }} />
+        <Toaster position="top-center" toastOptions={{ duration: 3800, className: 'premium-toast' }} />
         <PwaManager />
-        {children}
+        <AppExperience>{children}</AppExperience>
       </body>
     </html>
   )

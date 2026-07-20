@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { nanoid } from 'nanoid'
 import { createAnonServerClient } from '@/lib/supabase/server'
+import { notifyUser } from '@/lib/push'
 
 export async function POST(req: Request) {
   try {
@@ -45,7 +46,8 @@ export async function POST(req: Request) {
           receiver_username: receiver.username,
           message,
           vibe,
-            token,
+          token,
+          is_public: false,
         },
       ])
 
@@ -59,6 +61,13 @@ export async function POST(req: Request) {
         }
       )
     }
+
+    await notifyUser(receiver.id, {
+      title: 'একটি নতুন চিঠি এসেছে',
+      body: 'কেউ একজন আপনার জন্য মনের কথা লিখেছে।',
+      href: '/dashboard',
+      tag: `new-letter-${receiver.id}`,
+    })
 
     return NextResponse.json({
   success: true,
