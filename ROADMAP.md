@@ -1,0 +1,132 @@
+# Keu Ekjon Roadmap
+
+Last updated: 2026-07-20
+
+## Product Vision
+
+Keu Ekjon is the warm, mobile-first place where Bengali users write and receive the words that are hardest to say aloud. It should feel like personal stationery, not messaging software. Privacy, emotional safety, simplicity, and human warmth guide every phase.
+
+## Current Status
+
+The anonymous-letter MVP is functional and has completed its first cohesive visual-system redesign. Public discovery, personal pages, anonymous writing, inbox reading, selective publishing, authentication, recovery, and an installable PWA shell are available. The code passes lint, strict TypeScript, and production builds.
+
+Production confidence is still constrained by missing versioned Supabase migrations/RLS, automated tests, moderation, rate limiting, and observability.
+
+## Completed
+
+- Anonymous personal pages and shareable usernames.
+- Anonymous letter writing without sender signup.
+- Recipient inbox, unread state, and intentional wall publishing.
+- Public wall, username search, and reactions.
+- Authentication and password recovery.
+- Unified warm nighttime/stationery visual system.
+- Shared app shell, responsive navigation, paper, modal, auth, empty, loading, error, and offline primitives.
+- Mobile-first layouts with viewport/safe-area containment.
+- Installable PWA manifest, icons, shortcuts, service worker, and offline fallback.
+- Reduced-motion behavior and baseline accessible form semantics.
+- Product, audit, roadmap, decision, and release documentation.
+
+## Current Sprint
+
+Theme: Production trust foundation.
+
+- [ ] Check in Supabase schema migrations.
+- [ ] Define and test RLS for every table/action.
+- [ ] Generate typed Supabase database definitions.
+- [ ] Unify both letter-submission paths behind one server boundary.
+- [ ] Add rate limiting and basic abuse prevention.
+- [ ] Add Playwright coverage at 360px, 390px, 412px, and 430px.
+- [ ] Add axe accessibility checks.
+- [ ] Establish CI and Vercel preview gates.
+
+## MVP Checklist
+
+- [x] Recipient account and personal page.
+- [x] Shareable personal link.
+- [x] Anonymous sender flow without signup.
+- [x] Private recipient inbox.
+- [x] Letter-focused writing and reading experience.
+- [x] Recipient-controlled public sharing.
+- [x] Mobile-first responsive system.
+- [x] Installable PWA foundation.
+- [ ] Versioned and verified database authorization.
+- [ ] Abuse reporting, blocking, and rate limiting.
+- [ ] Automated critical-journey tests.
+- [ ] Privacy policy, terms, retention, and deletion flow.
+- [ ] Production monitoring and alerting.
+
+## Phase 1 — Trustworthy Anonymous Letters
+
+- Versioned schema, RLS, constraints, and seed/test setup.
+- Atomic reactions and consistent message command layer.
+- Report, block, delete, and recipient safety controls.
+- Rate limiting, content limits, and abuse telemetry.
+- Account/profile lifecycle reliability, including confirmed-email profile creation.
+- Mobile E2E, accessibility, and deployment test suite.
+
+## Phase 2 — A Better Personal Letter Box
+
+- Cursor pagination and refined loading/retry states.
+- Private archive/collections and deliberate deletion.
+- Tasteful stationery choices with strict performance budgets.
+- Recipient-controlled exports.
+- Optional opt-in new-letter push notifications.
+- Privacy-safe product metrics and real-user Core Web Vitals.
+
+## Phase 3 — Emotional Formats
+
+- Shared configurable `message_type` domain.
+- Anonymous Confession.
+- Anonymous Compliments.
+- Anonymous Questions.
+- Anonymous Feedback.
+- Anonymous Secret Notes.
+- Each format reuses identity, privacy, safety, inbox, and publication infrastructure.
+
+## Phase 4 — Memory and Appreciation
+
+- Anonymous Appreciation.
+- Anonymous Memory Sharing.
+- Anonymous Crush Messages with stronger safety defaults.
+- Prompt collections and recipient-selected invitations.
+- Time-bound or private memory boxes with clear retention.
+
+## Phase 5 — Thoughtful Connection
+
+- Optional recipient responses without deanonymizing senders.
+- Consent-aware notification and re-engagement system.
+- Bengali writing assistance that preserves author voice.
+- Mature moderation tooling and operational workflows.
+- Internationalization only after the Bengali experience is excellent.
+
+## Future Ideas
+
+- “একটা স্মৃতি লিখুন” share campaigns.
+- Year-end private memory box.
+- Time-locked letters.
+- Elegant letter export.
+- Recipient-designed prompts.
+- Ephemeral letters with transparent retention.
+- Gentle sender reconsideration prompts for harmful language.
+
+## Technical Debt
+
+- Supabase migrations and RLS are external to source control.
+- Direct profile-page message insertion bypasses the compose API boundary.
+- Reaction counts are client read/modify/write rather than atomic.
+- Legacy `reactions` and current `message_reactions` models overlap.
+- Database-generated TypeScript types are absent.
+- Network retry/error states are incomplete on data-heavy screens.
+- No automated screenshot, E2E, API, accessibility, or PWA tests.
+- Two moderate PostCSS advisories remain nested in the latest stable Next.js package.
+
+## Backlog
+
+- Normalize/reserve usernames and support safe username changes.
+- Add route-specific metadata and social share images.
+- Add message pagination and virtualized long collections if needed.
+- Add privacy-preserving error monitoring.
+- Add notification subscription storage and revocation.
+- Test real installed behavior on Android and iOS hardware.
+- Evaluate a local Bengali reading font only if performance and licensing are acceptable.
+- Add encrypted offline drafts only after a threat-model review.

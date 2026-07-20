@@ -1,154 +1,17 @@
-import AuroraBackground from '@/components/animations/AuroraBackground'
-import FloatingStars from '@/components/animations/FloatingStars'
-import Header from '@/components/layout/Header'
-
-import { createAnonServerClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
+import AppShell from '@/components/ui/AppShell'
+import { LetterContent, LetterPaper } from '@/components/ui/LetterPaper'
+import { createAnonServerClient } from '@/lib/supabase/server'
 
-interface MessagePageProps {
-  params: Promise<{
-    token: string
-  }>
-}
-
-export default async function MessagePage({
-  params,
-}: MessagePageProps) {
-
-  const { token } = await params
-  const supabase = createAnonServerClient()
-
-  const { data: message } = await supabase
-    .from('messages')
-    .select('*')
-    .eq('token', token)
-    .single()
-
-  if (!message) notFound()
-
-  return (
-
-    <main className="
-      relative
-      min-h-screen
-      flex
-      items-center
-      justify-center
-      px-4 sm:px-6
-      pt-24 pb-8 sm:py-28
-      overflow-hidden
-    ">
-
-      <AuroraBackground />
-      <FloatingStars />
-      <Header />
-
-      <div className="
-  w-full
-  max-w-2xl
-  glass
-  overflow-hidden
-  rounded-[28px] sm:rounded-[40px]
-  p-5 sm:p-8
-  md:p-12
-  relative
-  z-10
-  border
-  border-white/10
-  shadow-2xl
-">
-
-  {/* vibe */}
-
-  <div className="
-  flex
-  justify-center
-  mb-6
-">
-
-  <div className="
-    inline-flex
-    items-center
-    gap-2
-    px-5
-    py-2
-    rounded-full
-    bg-white/5
-    border
-    border-white/10
-    text-sm
-    text-purple-200
-  ">
-
-    <span className="text-xl">
-      🌙
-    </span>
-
-    {message.vibe}
-
-  </div>
-
-</div>
-
-  {/* title */}
-
-  <h1 className="
-    text-xl
-    md:text-3xl
-    font-bold
-    leading-tight
-    gradient-text
-    mb-8
-    text-center
-  ">
-    কেউ একজন
-    আপনাকে কিছু বলতে চায়
-  </h1>
-
-  {/* message */}
-
-  <div className="
-  text-lg
-  md:text-xl
-  leading-[2]
-  text-gray-200
-  whitespace-pre-wrap
-  bg-black/20
-  rounded-[32px]
-  p-5 sm:p-8
-  border
-  border-white/10
-  overflow-hidden
-  shadow-inner
-">
-    {message.message}
-  </div>
-
-  {/* footer */}
-
-  <div className="
-    mt-8
-    flex
-    items-center
-    justify-between gap-4
-text-xs sm:text-sm
-font-medium
-text-pink-300
-tracking-wide
-  ">
-
-    <span>
-      সম্পূর্ণ গোপন বার্তা
-    </span>
-
-    <span className="text-lg">
-      🌙
-    </span>
-
-  </div>
-
-</div>
-
-    </main>
-  )
+export default async function MessagePage({params}:{params:Promise<{token:string}>}){
+  const{token}=await params
+  const{data:message}=await createAnonServerClient().from('messages').select('message,vibe').eq('token',token).single()
+  if(!message)notFound()
+  return <AppShell narrow className="grid items-center">
+    <article>
+      <header className="mb-5 text-center"><p className="eyebrow">আপনার জন্য একটি গোপন চিঠি</p><h1 className="mt-2 font-serif text-3xl font-bold gradient-text sm:text-4xl">কেউ একজন কিছু বলতে চায়</h1></header>
+      <LetterPaper><LetterContent className="min-h-72"><div className="mb-5 inline-flex rounded-full bg-[#7c3f68]/10 px-3 py-1 text-xs font-semibold text-[#7c3f68]">{message.vibe}</div><p className="text-lg sm:text-xl">{message.message}</p><div className="mt-8 border-t border-[#8e7255]/20 pt-4 text-right text-sm italic text-[#74675a]">— পরিচয় গোপন রাখা একজন</div></LetterContent></LetterPaper>
+      <p className="mt-5 text-center text-xs leading-5 text-gray-500">এই লিংকটি ব্যক্তিগত। যাদের বিশ্বাস করেন শুধু তাদের সঙ্গেই শেয়ার করুন।</p>
+    </article>
+  </AppShell>
 }

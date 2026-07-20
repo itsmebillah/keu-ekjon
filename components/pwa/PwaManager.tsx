@@ -41,14 +41,14 @@ export default function PwaManager() {
   }
 
   return (
-    <aside aria-label="Install Keu Ekjon" className="fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-[120] mx-auto max-w-md rounded-2xl border border-white/10 bg-slate-950/95 p-4 shadow-2xl backdrop-blur-xl">
+    <aside aria-label="কেউ একজন ইনস্টল করুন" className="fixed inset-x-3 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-[120] mx-auto max-w-md rounded-2xl border border-white/10 bg-[#17151f]/96 p-4 shadow-2xl backdrop-blur-xl md:bottom-[max(.75rem,env(safe-area-inset-bottom))]">
       <div className="flex items-start gap-3">
         <span aria-hidden="true" className="text-2xl">✉️</span>
         <div className="min-w-0 flex-1">
           <p className="font-semibold">কেউ একজন ইনস্টল করুন</p>
           <p className="mt-1 text-sm leading-6 text-gray-400">{isIOS ? 'Share মেনু থেকে “Add to Home Screen” বেছে নিন।' : 'হোম স্ক্রিন থেকে দ্রুত চিঠি লিখুন।'}</p>
           <div className="mt-3 flex gap-2">
-            {installEvent && <button type="button" onClick={install} className="min-h-11 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 px-4 text-sm font-semibold">Install</button>}
+            {installEvent && <button type="button" onClick={install} className="button-primary !min-h-11 !rounded-xl !px-4 text-sm">ইনস্টল করুন</button>}
             <button type="button" onClick={dismiss} className="min-h-11 rounded-xl bg-white/5 px-4 text-sm text-gray-300">এখন নয়</button>
           </div>
         </div>

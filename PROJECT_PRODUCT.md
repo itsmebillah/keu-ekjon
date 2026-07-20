@@ -2,6 +2,8 @@
 
 Last updated: 2026-07-20
 
+Current release: 0.3.0 visual-system milestone.
+
 ## Product vision
 
 Keu Ekjon (“কেউ একজন”) is a mobile-first anonymous letter experience for Bengali users. A person creates a personal page, shares its link, and receives heartfelt digital letters from anyone without revealing the sender or requiring the sender to create an account.
@@ -229,6 +231,17 @@ Future formats should be data/configuration-driven. A message should acquire a `
 - Texture: subtle notebook rules, paper warmth, distant stars/aurora; never visual noise.
 - Motion: slow ambient movement, small press/transition feedback, full reduced-motion support.
 - Icons: simple, recognizable, consistently sized, and always labeled when meaning is unclear.
+
+### Redesigned area descriptions
+
+- App shell: compact envelope wordmark above content, with a floating three-destination mobile bar that respects the bottom safe area.
+- Wall: editorial introduction, quiet username search, and letter excerpts arranged as low-density keepsakes rather than social posts.
+- Composer: the paper itself dominates the screen; category selection and recipient details support it without competing for attention.
+- Personal page: recipient identity and anonymity reassurance lead directly into the same stationery experience.
+- Inbox: personal profile tools become a calm side panel on large screens and a single stacked card on mobile; letters remain the visual focus.
+- Full-letter view: a dim, focused backdrop surrounds cream ruled paper with warm ink and a handwritten-letter rhythm.
+- Authentication: one small centered card uses human Bengali copy and avoids generic enterprise/dashboard language.
+- Empty/loading/error/offline states: each explains what is happening in gentle language and uses the same restrained surfaces and letter imagery.
 
 ## Mobile-first principles
 

@@ -4,8 +4,8 @@ import { Toaster } from 'react-hot-toast'
 import PwaManager from '@/components/pwa/PwaManager'
 
 export const metadata: Metadata = {
-  title: 'কেউ একজন',
-  description: 'কেউ একজন আপনাকে কিছু বলতে চায়।',
+  title: { default: 'কেউ একজন', template: '%s · কেউ একজন' },
+  description: 'মনের না বলা কথা লিখুন একটি সুন্দর গোপন চিঠিতে।',
   applicationName: 'কেউ একজন',
   manifest: '/manifest.webmanifest',
   appleWebApp: {
@@ -30,10 +30,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="bn">
-      <body
-        suppressHydrationWarning
-        className="min-h-screen"
-      >
+      <body suppressHydrationWarning>
         <Toaster position="top-center" toastOptions={{ duration: 4000 }} />
         <PwaManager />
         {children}

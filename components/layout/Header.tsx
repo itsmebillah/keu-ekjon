@@ -4,192 +4,46 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import type { User } from '@supabase/supabase-js'
-
 import { supabase } from '@/lib/supabase/client'
 
+const navItems = [
+  { href: '/wall', label: 'চিঠির দেয়াল', short: 'দেয়াল', icon: '◫' },
+  { href: '/compose', label: 'চিঠি লিখুন', short: 'লিখুন', icon: '✎' },
+]
+
 export default function Header() {
-
-  const pathname =
-    usePathname()
-
+  const pathname = usePathname()
   const [user, setUser] = useState<User | null>(null)
 
   useEffect(() => {
-
-    async function loadUser() {
-
-      const {
-        data,
-      } = await supabase.auth.getUser()
-
-      setUser(data.user)
-    }
-
-    void loadUser()
-
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
-    })
-
-    return () => listener.subscription.unsubscribe()
-
+    void supabase.auth.getUser().then(({ data }) => setUser(data.user))
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user ?? null))
+    return () => data.subscription.unsubscribe()
   }, [])
 
-  async function handleLogout() {
-
-    await supabase.auth.signOut()
-
-    window.location.href = '/'
-  }
+  const accountHref = user ? '/dashboard' : '/login'
+  const accountLabel = user ? 'আমার চিঠি' : 'প্রবেশ'
 
   return (
-
-    <header className="
-      fixed
-      top-0
-      left-0
-      right-0
-      z-50
-      px-3 sm:px-4
-      pt-[max(0.75rem,env(safe-area-inset-top))]
-      pb-3
-      bg-slate-950/75
-      backdrop-blur-xl
-      border-b border-white/5
-    ">
-
-      <div className="
-        max-w-6xl
-        mx-auto
-        flex
-        items-center gap-2
-      ">
-
-        {/* logo */}
-
-        {
-          pathname !== '/dashboard' && (
-
-            <Link
-
-              href="/"
-
-              className="
-                text-lg sm:text-2xl
-                font-bold
-                gradient-text
-                tracking-wide
-              "
-            >
-
-              কেউ একজন
-
-            </Link>
-          )
-        }
-
-        {/* nav */}
-
-        <div className="
-          ml-auto
-          flex
-          items-center
-          gap-1.5 sm:gap-2
-        ">
-
-          <Link
-
-            href="/wall"
-
-            className="
-              min-h-11 px-3 sm:px-4 py-2
-              rounded-full
-              bg-white/5
-              border
-              border-white/10
-              text-sm
-              backdrop-blur-xl
-            "
-          >
-
-            Wall
-
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[.06] bg-[#11111a]/88 px-4 pt-[max(.65rem,env(safe-area-inset-top))] pb-2.5 backdrop-blur-2xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+          <Link href="/" aria-label="কেউ একজন হোম" className="flex min-h-11 items-center gap-2.5">
+            <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-xl border border-[#d6b072]/30 bg-[#fffaf0] text-lg text-[#6d385b] shadow-lg">✉</span>
+            <span className="font-serif text-lg font-bold tracking-tight text-[#fff8ec] sm:text-xl">কেউ একজন</span>
           </Link>
-
-          {
-            user && (
-
-              <Link
-
-                href="/dashboard"
-
-                className="
-                  min-h-11 px-3 sm:px-4 py-2
-                  rounded-full
-                  bg-white/5
-                  border
-                  border-white/10
-                  text-sm
-                  backdrop-blur-xl
-                "
-              >
-
-                Dashboard
-
-              </Link>
-            )
-          }
-
-          {
-            user
-
-            ? (
-
-              <button
-
-                onClick={handleLogout}
-
-                className="
-                  min-h-11 px-3 sm:px-4 py-2
-                  rounded-full
-                  bg-gradient-to-r
-                  from-purple-500
-                  to-pink-500
-                  text-sm
-                "
-              >
-
-                Logout
-
-              </button>
-            )
-
-            : (
-
-              <Link
-
-                href="/login"
-
-                className="
-                  min-h-11 px-3 sm:px-4 py-2
-                  rounded-full
-                  bg-gradient-to-r
-                  from-purple-500
-                  to-pink-500
-                  text-sm
-                "
-              >
-
-                Login
-
-              </Link>
-            )
-          }
-
+          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+            {navItems.map((item) => <Link key={item.href} href={item.href} data-active={pathname === item.href} className="button-quiet text-sm data-[active=true]:text-[#e5b4d0]">{item.label}</Link>)}
+            <Link href={accountHref} className="button-secondary ml-1 text-sm">{accountLabel}</Link>
+            {user && <button type="button" onClick={async () => { await supabase.auth.signOut(); window.location.href = '/' }} className="button-quiet text-sm">বের হন</button>}
+          </nav>
         </div>
+      </header>
 
-      </div>
-
-    </header>
+      <nav aria-label="Mobile navigation" className="fixed inset-x-3 bottom-[max(.65rem,env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-md items-stretch rounded-[1.35rem] border border-white/10 bg-[#17151f]/94 p-1.5 shadow-[0_18px_50px_rgba(0,0,0,.45)] backdrop-blur-2xl md:hidden">
+        {navItems.map((item) => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? 'page' : undefined} className={`flex min-h-13 min-w-0 flex-1 flex-col items-center justify-center rounded-2xl px-1 text-[.7rem] font-semibold transition ${pathname === item.href ? 'bg-white/[.08] text-[#efc6dd]' : 'text-[#9d95a1]'}`}><span aria-hidden="true" className="text-lg leading-5">{item.icon}</span>{item.short}</Link>)}
+        <Link href={accountHref} aria-current={pathname === accountHref ? 'page' : undefined} className={`flex min-h-13 min-w-0 flex-1 flex-col items-center justify-center rounded-2xl px-1 text-[.7rem] font-semibold transition ${pathname === accountHref ? 'bg-white/[.08] text-[#efc6dd]' : 'text-[#9d95a1]'}`}><span aria-hidden="true" className="text-lg leading-5">{user ? '♡' : '○'}</span>{user ? 'আমার' : 'প্রবেশ'}</Link>
+      </nav>
+    </>
   )
 }

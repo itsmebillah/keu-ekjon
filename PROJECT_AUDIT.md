@@ -3,6 +3,7 @@
 Audit date: 2026-07-20
 
 Product vision, journeys, business rules, design language, and roadmap are maintained in `PROJECT_PRODUCT.md`.
+Delivery sequencing is tracked in `ROADMAP.md`, durable choices in `DECISIONS.md`, and releases in `CHANGELOG.md`.
 
 ## Executive summary
 
@@ -43,13 +44,14 @@ Expected database entities inferred from usage are `users`, `messages`, `message
 | Build | Healthy | Production build completes on Next.js 16.2.10. |
 | Type safety | Healthy | Strict type check passes; application `any` usage removed. |
 | Lint | Healthy | ESLint completes with zero warnings/errors. |
-| Mobile UI | Improved | Spacing, typography, touch targets, wrapping, modal padding, safe areas, and installed-app behavior normalized. |
+| Mobile UI | Cohesive | All screens now share viewport-bounded containers, safe areas, touch targets, typography, navigation, stationery, and state patterns. |
 | Accessibility | Improved | Language, focus, reduced motion, labels, autocomplete, semantic links, and accessible names added. |
 | Data layer | At risk | Schema/migrations/RLS absent; direct client mutations depend on external policies. |
 | Error handling | Improved | Global error/not-found boundaries and operation feedback added. |
 | Automated tests | Missing | No unit, integration, browser, or accessibility suite. |
 | Observability | Missing | No structured logging, monitoring, analytics, or uptime checks. |
 | PWA | Foundation complete | Manifest, generated icons, install guidance, secure worker headers, and privacy-aware offline fallback added. |
+| Visual system | Healthy | Shared shell, paper, forms, auth, cards, modal, loading, empty, and error patterns replace per-page duplication. |
 
 ## Bugs and issues fixed
 
@@ -87,6 +89,12 @@ Expected database entities inferred from usage are `users`, `messages`, `message
 - Global visible focus and reduced-motion behavior were added.
 - `viewport-fit=cover`, device-width viewport, and a mobile theme color are declared.
 - Root language is Bengali (`bn`) for assistive technology.
+- Replaced generic gradient-heavy cards with a restrained midnight, plum, gold, and warm-paper identity.
+- Rebuilt the composer and personal-page writer around the same ruled stationery surface.
+- Added a stable safe-area-aware mobile bottom navigation for wall, writing, and account journeys.
+- Added explicit `min-width: 0` and viewport-minus-gutter caps at root layout primitives to prevent Bengali min-content overflow.
+- Unified loading, empty, missing, error, and offline copy around calm and honest recovery guidance.
+- Responsive code was audited for 360px, 390px, 412px, and 430px constraints; automated true device emulation remains a roadmap item because the available Windows headless browser clamps layout viewport width.
 
 ## Performance and SEO
 

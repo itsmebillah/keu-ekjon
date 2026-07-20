@@ -1,13 +1,3 @@
 import Link from 'next/link'
-
-export default function NotFound() {
-  return (
-    <main className="min-h-dvh grid place-items-center px-4 text-center">
-      <div>
-        <p className="text-sm uppercase tracking-[.25em] text-purple-300">404</p>
-        <h1 className="mt-3 text-3xl font-bold gradient-text">Page not found</h1>
-        <Link href="/" className="mt-6 inline-flex min-h-12 items-center rounded-2xl bg-white/10 px-6">Return home</Link>
-      </div>
-    </main>
-  )
-}
+import AppShell from '@/components/ui/AppShell'
+export default function NotFound(){return <AppShell narrow className="grid items-center"><section className="surface p-8 text-center"><div className="text-5xl">🍂</div><p className="eyebrow mt-5">404</p><h1 className="mt-2 font-serif text-3xl font-bold gradient-text">এই পাতাটি হারিয়ে গেছে</h1><p className="body-muted mt-3">হয়তো চিঠির ঠিকানাটি বদলে গেছে, অথবা লিংকটি ঠিক নেই।</p><Link href="/" className="button-primary mt-6">চিঠির দেয়ালে ফিরুন</Link></section></AppShell>}
