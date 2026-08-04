@@ -6,10 +6,22 @@ All notable product releases are documented here.
 
 ### Planned
 
-- Versioned Supabase schema and RLS foundation.
-- Automated mobile and accessibility test suite.
+- Phase 2: Letter Art Gallery Redesign & Custom SVG Stationery Icons.
 
-## [0.4.0] — 2026-07-20
+## [0.5.0] — 2026-08-05
+
+### Added
+
+- Comprehensive base Supabase schema migration (`202608050001_base_schema.sql`) for `users`, `messages`, and `message_reactions` with strict Row Level Security (RLS) policies.
+- Atomic PostgreSQL RPC function (`toggle_reaction`) for race-condition free message reaction toggles.
+- Server-side sliding-window rate limiting utility (`lib/rate-limit.ts`) applied to `/api/messages/send` and `/api/users/search`.
+- Strategic Product Audit and Master Evolution Plan (`implementation_plan.md`).
+
+### Changed
+
+- Updated Wall page reaction handler to invoke atomic RPC function with resilient fallback.
+- Enforced 429 Too Many Requests response headers with localized Bengali retry guidance on anonymous message submission.
+
 
 ### Added
 

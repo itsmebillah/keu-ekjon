@@ -31,14 +31,13 @@ Production confidence is still constrained by missing versioned Supabase migrati
 
 ## Current Sprint
 
-Theme: Production trust foundation.
+Theme: Phase 2 — Digital Stationery & Letter Gallery Redesign.
 
-- [ ] Apply and verify the checked-in notification migration in production Supabase.
-- [ ] Define and test RLS for every table/action.
-- [ ] Generate typed Supabase database definitions.
-- [x] Unify both letter-submission paths behind one server boundary.
-- [ ] Configure production VAPID and Supabase service-role secrets.
-- [ ] Add rate limiting and basic abuse prevention.
+- [x] Versioned base Supabase schema and RLS for every table/action (`202608050001_base_schema.sql`).
+- [x] Atomic PostgreSQL reaction RPC function (`toggle_reaction`).
+- [x] Add rate limiting and basic abuse prevention to message submission & user search.
+- [ ] Redesign `/wall` into a curated Letter Art Gallery.
+- [ ] Replace text icon placeholders (`✉`, `✎`, `♡`, `♢`) with custom SVG stationery icons.
 - [ ] Add Playwright coverage at 360px, 390px, 412px, and 430px.
 - [ ] Add axe accessibility checks.
 - [ ] Establish CI and Vercel preview gates.

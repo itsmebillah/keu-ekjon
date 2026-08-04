@@ -113,3 +113,12 @@ Date: 2026-07-20
 Decision: Both the recipient-profile writer and general composer submit through `/api/messages/send`. Notification dispatch and future rate limits attach to that boundary.
 
 Reasoning: Duplicate direct database writes caused behavior drift and made security, validation, and notification guarantees difficult to maintain.
+
+## D-015 — Versioned database schema and atomic operations
+
+Date: 2026-08-05
+
+Decision: Maintain versioned base schema migrations in `supabase/migrations/202608050001_base_schema.sql` with explicit PostgreSQL RLS policies, sliding-window rate limiting on public API boundaries, and atomic RPC functions for state mutations like reactions.
+
+Reasoning: Authorization and data integrity must be reproducible from source control and protected against concurrent write loss or unthrottled API abuse.
+

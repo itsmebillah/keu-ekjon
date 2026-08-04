@@ -2,9 +2,20 @@ import { NextResponse } from 'next/server'
 import { nanoid } from 'nanoid'
 import { createAnonServerClient } from '@/lib/supabase/server'
 import { notifyUser } from '@/lib/push'
+import { checkRateLimit } from '@/lib/rate-limit'
 
 export async function POST(req: Request) {
   try {
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || req.headers.get('x-real-ip') || 'anonymous'
+    const rateCheck = checkRateLimit(`send_${ip}`, { limit: 10, windowMs: 60 * 1000 })
+
+    if (!rateCheck.success) {
+      return NextResponse.json(
+        { error: 'এক মিনিটে অতিরিক্ত চেষ্টা করা হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।' },
+        { status: 429, headers: { 'Retry-After': String(rateCheck.reset) } }
+      )
+    }
+
     const body = await req.json()
 
     const recipient = typeof body.recipient === 'string' ? body.recipient.trim() : ''
