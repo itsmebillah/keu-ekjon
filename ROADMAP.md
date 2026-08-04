@@ -31,13 +31,16 @@ Production confidence is still constrained by missing versioned Supabase migrati
 
 ## Current Sprint
 
-Theme: Phase 2 — Digital Stationery & Letter Gallery Redesign.
+Theme: Phase 3 — Writing & Reading Rituals (Wax Seal Animations & Custom Parchment Tones).
 
 - [x] Versioned base Supabase schema and RLS for every table/action (`202608050001_base_schema.sql`).
 - [x] Atomic PostgreSQL reaction RPC function (`toggle_reaction`).
 - [x] Add rate limiting and basic abuse prevention to message submission & user search.
-- [ ] Redesign `/wall` into a curated Letter Art Gallery.
-- [ ] Replace text icon placeholders (`✉`, `✎`, `♡`, `♢`) with custom SVG stationery icons.
+- [x] Redesign `/wall` into a curated Letter Art Gallery.
+- [x] Replace text icon placeholders (`✉`, `✎`, `♡`, `♢`) with custom SVG stationery icons (`components/ui/Icons.tsx`).
+- [x] Streamline mobile navigation into 3 primary destinations (Home, Floating Compose, Me) with top bar notification badge.
+- [x] Build intimate envelope unfolding modal (`LetterModal.tsx`).
+- [x] Transform `/dashboard` into a Personal Letter Desk with unread filter and share link box.
 - [ ] Add Playwright coverage at 360px, 390px, 412px, and 430px.
 - [ ] Add axe accessibility checks.
 - [ ] Establish CI and Vercel preview gates.

@@ -122,3 +122,12 @@ Decision: Maintain versioned base schema migrations in `supabase/migrations/2026
 
 Reasoning: Authorization and data integrity must be reproducible from source control and protected against concurrent write loss or unthrottled API abuse.
 
+## D-016 — Unified Product & Design Architecture
+
+Date: 2026-08-05
+
+Decision: Enforce a single cohesive design system (`DESIGN_SYSTEM.md`) and product mandate (`PRODUCT_BIBLE.md`) across all screens before executing visual rebuilds. Replace text placeholders with vector SVG stationery icons and establish tactile paper/gallery surfaces across all routes.
+
+Reasoning: Isolating screen designs creates visual fragmentation. Designing the full product architecture holistically ensures consistent emotional resonance and mobile excellence.
+
+

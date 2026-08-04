@@ -6,9 +6,20 @@ All notable product releases are documented here.
 
 ### Planned
 
-- Phase 2: Letter Art Gallery Redesign & Custom SVG Stationery Icons.
+- Phase 3: Writing & Reading Rituals (Wax Seal Animations & Parchment Tone Themes).
 
-## [0.5.0] — 2026-08-05
+## [0.6.0] — 2026-08-05
+
+### Added
+
+- Bespoke SVG vector icon system (`components/ui/Icons.tsx`) replacing all text/emoji icon placeholders across navigation, cards, and buttons.
+- Complete design system specification (`DESIGN_SYSTEM.md`) and product mandate (`PRODUCT_BIBLE.md`).
+- 3-destination fixed mobile bottom navigation (Home Gallery, Floating Compose Action, Personal Desk) with top app bar notification badge.
+- Re-imagined Home Letter Art Gallery (`/wall`) with postbox search lookup, wax seal category tags, and silent heart stamp reactions.
+- Intimate Envelope Unfolding Modal (`LetterModal.tsx`) with animated entry.
+- Personal Letter Desk (`/dashboard`) with unread filter toggle, stationery avatar selector, and quick link share card.
+- Platform-aware PWA installation prompt (`PwaManager.tsx`) supporting iOS Safari, Chrome, Brave, Edge, and Samsung Internet.
+
 
 ### Added
 
