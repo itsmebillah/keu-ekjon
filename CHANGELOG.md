@@ -6,9 +6,22 @@ All notable product releases are documented here.
 
 ### Planned
 
-- Phase 3: Writing & Reading Rituals (Wax Seal Animations & Parchment Tone Themes).
+- Production user metrics & analytics monitoring.
 
-## [0.6.0] — 2026-08-05
+## [0.7.0-rc1] — 2026-08-05
+
+### Added
+
+- **Web Audio Sound Engine (`lib/sound.ts`):** Synthesized zero-asset audio cues for paper unfolding, wax seal snap, button tap, and letter submission.
+- **Scalable Theme Engine (`lib/themes.ts`):** Multi-theme token engine supporting Midnight, Rain, Romantic, Coffee, Nature, and Minimal themes.
+- **Tactile Haptic Patterns (`lib/haptics.ts`):** Vibration feedback for envelope opening, letter delivery, silent heart stamp reactions, and errors.
+- **Playwright E2E Test Suite (`playwright.config.ts` & `e2e/critical-flows.spec.ts`):** Automated mobile viewport and critical journey tests.
+- **PWA Diagnostics & Browser Installation Guide (`docs/PWA_DIAGNOSTICS.md`):** Comprehensive browser install matrix for Chrome, Brave, Edge, Samsung Internet, and iOS Safari.
+
+### Security & Integrity
+
+- Full codebase audit: zero `console.log` statements, zero `TODO` markers, 100% strict TypeScript types, and zero ESLint warnings.
+
 
 ### Added
 

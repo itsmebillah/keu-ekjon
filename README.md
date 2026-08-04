@@ -4,32 +4,30 @@ Mobile-first anonymous messaging with private inboxes, deliberate publishing, an
 
 ![Keu Ekjon social preview](assets/social-preview/keu-ekjon-social-preview.png)
 
-[![Version](https://img.shields.io/badge/version-0.4.0-0f766e?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.7.0--rc1-0f766e?style=flat-square)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/status-active-15803d?style=flat-square)](ROADMAP.md)
 [![Framework](https://img.shields.io/badge/framework-Next.js%2016-111827?style=flat-square)](#technology-stack)
 [![Language](https://img.shields.io/badge/language-TypeScript-2563eb?style=flat-square)](#technology-stack)
 
-[Live Application](https://keu-ekjon.vercel.app) | [Product Vision](PROJECT_PRODUCT.md) | [Repository Audit](PROJECT_AUDIT.md) | [Roadmap](ROADMAP.md) | [Security](SECURITY.md)
+[Live Application](https://keu-ekjon.vercel.app) | [Product Vision](PROJECT_PRODUCT.md) | [Design System](DESIGN_SYSTEM.md) | [Repository Audit](PROJECT_AUDIT.md) | [Roadmap](ROADMAP.md) | [Security](SECURITY.md)
 
 ## Overview
 
-Keu Ekjon lets visitors find a person and send them a private anonymous message. Registered users manage a public identity and private inbox, then choose which messages become visible on the public wall. The product uses Bengali copy, letter-inspired surfaces, restrained motion, and mobile navigation to make the experience personal without making privacy promises the code cannot support.
-
-The Next.js application implements the public, authentication, compose, inbox, profile, reaction, PWA, and push-notification foundations. Supabase provides authentication and data access. Core schema and policy guarantees remain environment-managed; the checked-in notification migration does not yet make the complete database reproducible.
+Keu Ekjon lets visitors find a person and send them a private anonymous message. Registered users manage a public identity and private inbox, then choose which messages become visible on the public wall. The product uses Bengali copy, tactile parchment paper surfaces, restrained motion, custom SVG iconography, Web Audio sound feedback, and mobile navigation to make the experience personal without making privacy promises the code cannot support.
 
 ## Implemented Features
 
-- Public wall with message discovery and user search
-- Anonymous message composition by username or email lookup
-- Recipient dashboard with profile editing and private inbox
-- Recipient-controlled publishing to the public wall
-- Token-based private message route and message reactions
-- Sign-up, login, password recovery, reset, and synchronized auth navigation
-- Bengali-first responsive design with safe areas and mobile bottom navigation
-- Loading, empty, missing, offline, and error recovery states
-- PWA manifest, service worker, offline screen, install guidance, and haptics
-- Push-subscription and notification-center foundations with privacy-minimal payloads
-- Server-side validation and bounded search/message inputs
+- **Letter Art Gallery:** Public exhibition wall with postbox recipient search lookup.
+- **Tactile Parchment Editor:** Ruled cream paper stationery writing experience with salutation prompts.
+- **Envelope Unfolding Ritual:** Intimate 3D paper opening animations with Web Audio sound cues and haptics.
+- **Personal Letter Desk:** Authenticated dashboard with unread filters, stationery avatar selector, and quick share link card.
+- **Versioned Supabase Schema & RLS:** Complete DDL (`202608050001_base_schema.sql`) for `users`, `messages`, and `message_reactions`.
+- **Atomic Reaction RPC:** Concurrency-safe PostgreSQL PL/pgSQL function (`toggle_reaction`) for silent heart reactions.
+- **API Rate Limiting:** Sliding-window request throttling on anonymous send and user search routes.
+- **Scalable Theme Engine:** Theme system (`lib/themes.ts`) supporting Midnight, Rain, Romantic, Coffee, Nature, Minimal.
+- **Web Audio Sound Engine:** Zero-asset audio Cues (`lib/sound.ts`) for click, paper unfold, wax seal, and send.
+- **PWA & Platform Guidance:** Service worker offline fallback and platform-aware installation prompts (`docs/PWA_DIAGNOSTICS.md`).
+- **Playwright E2E Suite:** Critical journey end-to-end and mobile viewport test suite.
 
 ## Screenshot
 

@@ -2,6 +2,8 @@
 
 import { useEffect, type ReactNode } from 'react'
 import { IconWaxSeal } from '@/components/ui/Icons'
+import { sound } from '@/lib/sound'
+import { haptic } from '@/lib/haptics'
 
 export default function LetterModal({
   title,
@@ -13,6 +15,9 @@ export default function LetterModal({
   children: ReactNode
 }) {
   useEffect(() => {
+    sound.playPaperUnfold()
+    haptic('letterOpen')
+
     const close = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
     }
@@ -40,12 +45,15 @@ export default function LetterModal({
       >
         <div className="mb-3 flex items-center justify-between px-1">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#c69b59]">
-            <IconWaxSeal size={18} className="text-[#c69b59]" />
+            <IconWaxSeal size={18} className="animate-pulse text-[#c69b59]" />
             <span>{title}</span>
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => {
+              sound.playClick()
+              onClose()
+            }}
             aria-label="চিঠি বন্ধ করুন"
             className="button-secondary !min-h-10 !rounded-full !px-4 text-xs font-bold"
           >
