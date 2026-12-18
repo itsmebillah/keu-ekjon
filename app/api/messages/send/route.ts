@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     if (!rateCheck.success) {
       return NextResponse.json(
         { error: 'এক মিনিটে অতিরিক্ত চেষ্টা করা হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।' },
-        { status: 429, headers: { 'Retry-After': String(rateCheck.reset) } }
+        { status: 429, headers: { 'Retry-After': String(rateCheck.retryAfterSeconds) } }
       )
     }
 
@@ -63,9 +63,12 @@ export async function POST(req: Request) {
       ])
 
     if (error) {
+      // Log the database detail server-side; do not leak it to anonymous
+      // callers, who only need to know the send failed.
+      console.error('Failed to insert message:', error.message)
       return NextResponse.json(
         {
-          error: error.message,
+          error: 'Message could not be sent',
         },
         {
           status: 500,

@@ -8,7 +8,10 @@ export async function GET(req: Request) {
     const rateCheck = checkRateLimit(`search_${ip}`, { limit: 30, windowMs: 60 * 1000 })
 
     if (!rateCheck.success) {
-      return NextResponse.json({ error: 'Too many search requests' }, { status: 429 })
+      return NextResponse.json(
+        { error: 'Too many search requests' },
+        { status: 429, headers: { 'Retry-After': String(rateCheck.retryAfterSeconds) } }
+      )
     }
 
     const { searchParams } = new URL(req.url)
@@ -27,7 +30,8 @@ export async function GET(req: Request) {
       .limit(8)
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      console.error('Username search failed:', error.message)
+      return NextResponse.json({ error: 'Search failed' }, { status: 500 })
     }
 
     return NextResponse.json(data || [])

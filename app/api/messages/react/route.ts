@@ -1,10 +1,24 @@
 import { NextResponse } from 'next/server'
 
 import { createAnonServerClient } from '@/lib/supabase/server'
+import { checkRateLimit } from '@/lib/rate-limit'
 
 export async function POST(req: Request) {
 
   try {
+
+    // This endpoint is anonymous and inserts a row per call, so it needs
+    // the same spam brake as message sending; without one a single client
+    // could fill the reactions table unchecked.
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || req.headers.get('x-real-ip') || 'anonymous'
+    const rateCheck = checkRateLimit(`react_${ip}`, { limit: 20, windowMs: 60 * 1000 })
+
+    if (!rateCheck.success) {
+      return NextResponse.json(
+        { error: 'Too many reactions. Please try again shortly.' },
+        { status: 429, headers: { 'Retry-After': String(rateCheck.retryAfterSeconds) } }
+      )
+    }
 
     const body = await req.json()
 
@@ -44,9 +58,10 @@ export async function POST(req: Request) {
 
     if (error) {
 
+      console.error('Failed to insert reaction:', error.message)
       return NextResponse.json(
         {
-          error: error.message,
+          error: 'Reaction could not be saved',
         },
         {
           status: 500,
